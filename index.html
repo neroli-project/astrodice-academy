@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>星々の導き - アストロダイス講座＆実践アプリ</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Zen Kaku Gothic New', sans-serif;
+            background-color: #090a16;
+            color: #e2e8f0;
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 4px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 4px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+        }
+        .font-mincho {
+            font-family: 'Shippori Mincho', serif;
+        }
+        .glass-card {
+            background: rgba(23, 25, 48, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .dice-box {
+            perspective: 1000px;
+        }
+        .dice-rolling {
+            animation: rollAnim 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+        }
+        @keyframes rollAnim {
+            0% { transform: rotateX(0deg) rotateY(0deg) scale(0.95); }
+            25% { transform: rotateX(180deg) rotateY(90deg) scale(1.05); }
+            50% { transform: rotateX(360deg) rotateY(180deg) scale(0.95); }
+            75% { transform: rotateX(180deg) rotateY(270deg) scale(1.05); }
+            100% { transform: rotateX(0deg) rotateY(360deg) scale(1); }
+        }
+        .glow-gold {
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+        }
+        /* カスタムスクロールバー */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f1126;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4c1d95;
+            border-radius: 3px;
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%);
+            color: #ffffff;
+            border-color: #a78bfa;
+            box-shadow: 0 0 12px rgba(139, 92, 246, 0.5);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- ヘッダー -->
+    <header class="sticky top-0 z-50 glass-card border-b border-indigo-500/30 px-4 py-3">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="text-2xl text-amber-300">✦</span>
+                <h1 class="font-mincho text-xl sm:text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-amber-200 via-purple-200 to-indigo-200">
+                    星々の導き 〜アストロダイス講座〜
+                </h1>
+            </div>
+            <div class="text-xs text-indigo-300">
+                12面体×3つの宇宙が紡ぐメッセージ
+            </div>
+        </div>
+    </header>
+
+    <!-- ナビゲーションタブ -->
+    <nav class="max-w-5xl w-full mx-auto px-2 sm:px-4 pt-4">
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+            <button onclick="switchTab('intro')" id="tab-intro" class="tab-btn tab-active py-2.5 px-3 rounded-xl border border-indigo-500/30 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+                <span>📖</span> 1. アストロダイスとは
+            </button>
+            <button onclick="switchTab('dict')" id="tab-dict" class="tab-btn bg-slate-900/60 hover:bg-slate-800 py-2.5 px-3 rounded-xl border border-indigo-500/30 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+                <span>🔮</span> 2. 3つのダイス図鑑
+            </button>
+            <button onclick="switchTab('care')" id="tab-care" class="tab-btn bg-slate-900/60 hover:bg-slate-800 py-2.5 px-3 rounded-xl border border-indigo-500/30 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+                <span>✨</span> 3. 振り方・浄化保管
+            </button>
+            <button onclick="switchTab('practice')" id="tab-practice" class="tab-btn bg-slate-900/60 hover:bg-slate-800 py-2.5 px-3 rounded-xl border border-amber-500/40 text-amber-200 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+                <span>🎲</span> 4. 実践リーディング
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn col-span-2 sm:col-span-1 bg-slate-900/60 hover:bg-slate-800 py-2.5 px-3 rounded-xl border border-indigo-500/30 text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5">
+                <span>🎓</span> 5. クイズ100問
+            </button>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツエリア -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-3 sm:px-4 py-6">
+
+        <!-- ========================================== -->
+        <!-- 1. アストロダイスとは？ -->
+        <!-- ========================================== -->
+        <section id="sec-intro" class="tab-content space-y-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 border-t-2 border-amber-300/40">
+                <h2 class="font-mincho text-2xl sm:text-3xl font-bold text-amber-200 mb-4 flex items-center gap-2">
+                    <span>🌌</span> アストロダイスとは何か？
+                </h2>
+                <p class="leading-relaxed text-slate-200 mb-6 text-sm sm:text-base">
+                    アストロダイス（Astro Dice）は、西洋占星術のエッセンスを凝縮した<strong class="text-amber-300">「3つの12面体サイコロ」</strong>を使って占うツールです。
+                    誕生日のホロスコープ（出生図）が「人生全体の地図」だとすれば、アストロダイスは<strong class="text-purple-300">「今この瞬間の宇宙からのピンポイントなメッセージ」</strong>を受け取るための魔法のサイコロです。
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                    <div class="bg-indigo-950/60 border border-indigo-400/30 rounded-xl p-5 text-center">
+                        <div class="text-3xl mb-2">🪐</div>
+                        <h3 class="font-mincho text-lg font-bold text-amber-200 mb-1">① 天体ダイス（12面）</h3>
+                        <p class="text-xs text-indigo-200 font-bold mb-2">【何が・誰が】主役・エネルギー</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            太陽や月などの10天体に、ドラゴンヘッド・ドラゴンテイルを加えた12種類。「どんなエネルギーが働くか」「何がテーマか」を示します。
+                        </p>
+                    </div>
+                    <div class="bg-indigo-950/60 border border-purple-400/30 rounded-xl p-5 text-center">
+                        <div class="text-3xl mb-2">♈</div>
+                        <h3 class="font-mincho text-lg font-bold text-purple-200 mb-1">② 星座ダイス（12面）</h3>
+                        <p class="text-xs text-purple-200 font-bold mb-2">【どのように】性質・スタイル</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            牡羊座から魚座までの12星座。天体のエネルギーが「どんな雰囲気・やり方・感情」で表現されるか（衣装やキャラクター）を示します。
+                        </p>
+                    </div>
+                    <div class="bg-indigo-950/60 border border-emerald-400/30 rounded-xl p-5 text-center">
+                        <div class="text-3xl mb-2">🏛️</div>
+                        <h3 class="font-mincho text-lg font-bold text-emerald-200 mb-1">③ ハウスダイス（12面）</h3>
+                        <p class="text-xs text-emerald-200 font-bold mb-2">【どこで】場面・領域</p>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            1ハウスから12ハウスまでの12の部屋。その出来事やテーマが「人生のどの分野（仕事・恋愛・心の中など）」で起こるか（舞台）を示します。
+                        </p>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-r from-purple-900/40 to-indigo-900/40 rounded-xl p-5 border border-purple-400/30">
+                    <h4 class="font-mincho text-lg font-bold text-amber-200 mb-2">✨ 12 × 12 × 12 ＝ 1,728通りの宇宙の言葉</h4>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                        3つのダイスを同時に振ることで、<strong>「【天体】が、【星座】のスタイルで、【ハウス】の場面に現れる」</strong>という1つの文章のように読み解くことができます。<br>
+                        難しい計算や知識がなくても、直感とキーワードをつなげるだけで、日常の小さな迷いから魂の深い問いまで鮮やかに答えてくれます。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 2. 3つのダイス図鑑 -->
+        <!-- ========================================== -->
+        <section id="sec-dict" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 sm:p-6">
+                <h2 class="font-mincho text-2xl font-bold text-amber-200 mb-2">🔮 3つのダイス詳細図鑑</h2>
+                <p class="text-xs sm:text-sm text-slate-300 mb-4">それぞれのダイスが持つ12個のシンボルの意味とリーディングのヒントです。</p>
+
+                <!-- サブタブ -->
+                <div class="flex gap-2 mb-6 border-b border-indigo-500/30 pb-3">
+                    <button onclick="filterDict('planets')" id="dict-btn-planets" class="dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50">
+                        🪐 天体 (12種)
+                    </button>
+                    <button onclick="filterDict('signs')" id="dict-btn-signs" class="dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800/60 text-slate-300 border border-slate-600/50">
+                        ♈ 星座 (12種)
+                    </button>
+                    <button onclick="filterDict('houses')" id="dict-btn-houses" class="dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800/60 text-slate-300 border border-slate-600/50">
+                        🏛️ ハウス (12種)
+                    </button>
+                </div>
+
+                <!-- 図鑑カードグリッド -->
+                <div id="dict-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- JSで動的に描画 -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 3. 振り方・浄化と保管 -->
+        <!-- ========================================== -->
+        <section id="sec-care" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-6 sm:p-8 space-y-6">
+                <div>
+                    <h2 class="font-mincho text-2xl font-bold text-amber-200 mb-3 flex items-center gap-2">
+                        <span>🙏</span> アストロダイスの振り方（基本作法）
+                    </h2>
+                    <div class="space-y-3 text-sm text-slate-200">
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-indigo-500/20 flex gap-3">
+                            <span class="bg-purple-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold shrink-0 mt-0.5">1</span>
+                            <div>
+                                <h4 class="font-bold text-purple-200">場を整え、深呼吸する</h4>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-1">テーブルの上を片付け、できればダイスマットや清潔なクロス（布）を敷きます。12面体は転がりやすいので、トレイの上で振るのもおすすめです。</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-indigo-500/20 flex gap-3">
+                            <span class="bg-purple-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold shrink-0 mt-0.5">2</span>
+                            <div>
+                                <h4 class="font-bold text-purple-200">質問を明確にし、ダイスに想いを込める</h4>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-1">3つのダイスを両手で優しく包み込み、「〇〇について教えてください」と心の中で（または声に出して）問いかけます。イエス・ノーよりも「どうすれば良い？」「今の状況は？」と尋ねるのがコツです。</p>
+                            </div>
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-xl border border-indigo-500/20 flex gap-3">
+                            <span class="bg-purple-600 text-white w-6 h-6 rounded-full flex items-center justify-center font-bold shrink-0 mt-0.5">3</span>
+                            <div>
+                                <h4 class="font-bold text-purple-200">手の中で軽く振り、自然に転がす</h4>
+                                <p class="text-xs sm:text-sm text-slate-300 mt-1">力を入れすぎず、手の中でカラカラと混ぜてからそっと転がします。真上を向いた面（一番上の面）のシンボルを読み取ります。</p>
+                            </div>
+                        </div>
+                        <div class="bg-amber-950/30 p-4 rounded-xl border border-amber-500/30">
+                            <h4 class="font-bold text-amber-200 text-xs sm:text-sm">💡 同じ質問で何度も振り直さない（二度振り禁止）</h4>
+                            <p class="text-xs text-slate-300 mt-1">気に入らない結果が出たからといってすぐに振り直すと、宇宙との対話がぼやけてしまいます。まずは出た目をじっくり味わいましょう。</p>
+                        </div>
+                    </div>
+                </div>
+
+                <hr class="border-indigo-500/30">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="font-mincho text-xl font-bold text-emerald-200 mb-3 flex items-center gap-2">
+                            <span>🌿</span> 浄化の方法
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 mb-3">
+                            使い始めたときや、重い相談を占った後、出目がピンとこない時はダイスを浄化してリセットしましょう。
+                        </p>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                            <li class="bg-slate-900/50 p-3 rounded-lg border border-emerald-500/20">
+                                <strong class="text-emerald-300">🌕 月光浴：</strong>満月や新月の夜、窓辺に置いて月の光を浴びせます（一番おすすめ！）。
+                            </li>
+                            <li class="bg-slate-900/50 p-3 rounded-lg border border-emerald-500/20">
+                                <strong class="text-emerald-300">💎 水晶クラスター・さざれ石：</strong>水晶の上に一晩置いて休ませます。
+                            </li>
+                            <li class="bg-slate-900/50 p-3 rounded-lg border border-emerald-500/20">
+                                <strong class="text-emerald-300">💨 セージ・お香の煙：</strong>ホワイトセージや白檀などの煙に数回くぐらせます。
+                            </li>
+                            <li class="bg-slate-900/50 p-3 rounded-lg border border-emerald-500/20">
+                                <strong class="text-emerald-300">🔔 音叉（チューナー）：</strong>クリスタルチューナーの澄んだ音色を響かせます。
+                            </li>
+                        </ul>
+                        <p class="text-xs text-rose-300 mt-2">※アクリル製や木製のダイスが多いため、水洗いや塩水、直射日光（変色の原因）は避けましょう。</p>
+                    </div>
+
+                    <div>
+                        <h3 class="font-mincho text-xl font-bold text-indigo-200 mb-3 flex items-center gap-2">
+                            <span>👝</span> 保管方法と扱い方
+                        </h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-200">
+                            <li class="bg-slate-900/50 p-3 rounded-lg border border-indigo-500/20">
+                                <strong class="text-indigo-300">専用のポーチや小箱に入れる：</strong>ベルベットやシルクなど柔らかい素材の巾着袋に入れると、ダイス同士がぶつかって傷つくのを防げます。
+                            </li>
+                            <li class="bg-slate-900/50 p-3 rounded-lg border border-indigo-500/20">
+                                <strong class="text-indigo-300">大切に扱うことで相棒になる：</strong>占い道具は持ち主の意識と共鳴します。使い終わったら「ありがとう」と声をかけてしまう習慣をつけると、リーディングの精度がぐっと高まります。
+                            </li>
+                            <li class="bg-slate-900/50 p-3 rounded-lg border border-indigo-500/20">
+                                <strong class="text-indigo-300">持ち歩きにも最適：</strong>タロットカードと違い場所を取らないので、ポーチに入れて持ち歩けばカフェや旅先でもすぐに占えます。
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 4. 実践リーディング -->
+        <!-- ========================================== -->
+        <section id="sec-practice" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 sm:p-8 border-t-2 border-amber-400/50">
+                <h2 class="font-mincho text-2xl font-bold text-amber-200 mb-2 flex items-center gap-2">
+                    <span>🎲</span> 実践リーディングスタジオ
+                </h2>
+                <p class="text-xs sm:text-sm text-slate-300 mb-5">
+                    実際にダイスを振って、出た目の意味と3つの組み合わせアドバイスを読み解きましょう。
+                </p>
+
+                <!-- モード切り替え -->
+                <div class="grid grid-cols-2 gap-3 mb-6">
+                    <button onclick="setPracticeMode('free')" id="mode-free-btn" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 border-amber-400 bg-amber-500/20 text-amber-200 transition-all">
+                        ✨ 自分の想いを込めて振る
+                    </button>
+                    <button onclick="setPracticeMode('example')" id="mode-example-btn" class="py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border border-indigo-500/40 bg-slate-900/60 text-slate-300 hover:bg-slate-800 transition-all">
+                        📚 例題からリーディング練習
+                    </button>
+                </div>
+
+                <!-- 自由占いの入力エリア -->
+                <div id="practice-free-area" class="bg-slate-900/70 rounded-xl p-4 sm:p-5 border border-indigo-500/30 mb-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-indigo-300 mb-1.5">リーディングの視点（ジャンル）を選ぶ：</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="selectGenre('daily')" id="genre-daily" class="genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white border border-purple-400">
+                                ☕ 日常リーディング（今日の運勢・人間関係・仕事）
+                            </button>
+                            <button onclick="selectGenre('life')" id="genre-life" class="genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600">
+                                🌱 ライフリーディング（人生の転機・使命・選択）
+                            </button>
+                            <button onclick="selectGenre('spiritual')" id="genre-spiritual" class="genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600">
+                                🕊️ スピリチュアル（魂の望み・ハイヤーセルフの声）
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="user-question" class="block text-xs font-bold text-amber-200 mb-1">占いたいこと・ダイスに込める想い（空欄でもOK）：</label>
+                        <input type="text" id="user-question" placeholder="例：今の仕事で大切にすべきことは？ / 私の魂が今求めていることは？" class="w-full bg-slate-950/80 border border-indigo-500/40 rounded-lg px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                    </div>
+                </div>
+
+                <!-- 例題練習エリア -->
+                <div id="practice-example-area" class="hidden bg-slate-900/70 rounded-xl p-4 sm:p-5 border border-purple-500/30 mb-6 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-purple-300">▼ 練習したいテーマ（例題）を選んでください：</span>
+                        <div class="flex gap-1.5">
+                            <button onclick="filterExamples('all')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-purple-600 text-white">すべて</button>
+                            <button onclick="filterExamples('spiritual')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">スピリチュアル</button>
+                            <button onclick="filterExamples('life')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">ライフ</button>
+                            <button onclick="filterExamples('daily')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">日常</button>
+                        </div>
+                    </div>
+                    <div id="example-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                        <!-- JSで例題リストを生成 -->
+                    </div>
+                    <div id="selected-example-box" class="bg-indigo-950/80 border border-amber-400/40 rounded-lg p-3.5">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span id="ex-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-600 text-white">スピリチュアル</span>
+                            <span class="text-xs text-amber-200 font-bold">選択中の例題：</span>
+                        </div>
+                        <p id="ex-question-text" class="text-sm font-bold text-white">「私の魂が今世で一番体験したいテーマは何ですか？」</p>
+                        <p id="ex-hint-text" class="text-xs text-indigo-200 mt-1">💡 読み解きの視点：天体を「魂の衝動」、星座を「表現方法」、ハウスを「魂が輝くステージ」として読んでみましょう。</p>
+                    </div>
+                </div>
+
+                <!-- ダイスを振るボタン -->
+                <div class="text-center my-6">
+                    <button onclick="rollAstroDice()" id="roll-btn" class="group relative inline-flex items-center justify-center px-8 py-4 font-mincho text-lg sm:text-xl font-bold text-slate-950 bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-300 rounded-full shadow-lg shadow-amber-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                        <span class="mr-2 text-2xl group-hover:rotate-180 transition-transform duration-500">🎲</span>
+                        想いを込めてダイスを振る
+                    </button>
+                </div>
+
+                <!-- ダイス結果表示エリア -->
+                <div id="dice-result-container" class="hidden space-y-6 mt-6 pt-6 border-t border-indigo-500/30">
+                    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900/70 border border-indigo-500/20 rounded-xl px-4 py-2.5 text-xs">
+                        <span class="text-slate-300">📄 外部データ（<code class="text-amber-200">messages.json</code>）連携状態：</span>
+                        <span id="json-status-badge" class="font-bold text-amber-300">確認中...</span>
+                    </div>
+                    
+                    <!-- 3つのダイスビジュアル -->
+                    <div class="grid grid-cols-3 gap-2 sm:gap-4 max-w-2xl mx-auto">
+                        <!-- 天体ダイス -->
+                        <div class="dice-box flex flex-col items-center">
+                            <span class="text-[11px] sm:text-xs font-bold text-amber-300 mb-1.5">① 天体（何が）</span>
+                            <div id="dice-planet-card" class="w-full aspect-square max-w-[140px] rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 border-2 border-amber-400/70 flex flex-col items-center justify-center p-2 shadow-lg glow-gold">
+                                <div id="res-planet-symbol" class="text-3xl sm:text-5xl text-amber-300 mb-1">☉</div>
+                                <div id="res-planet-name" class="font-mincho text-sm sm:text-lg font-bold text-white">太陽</div>
+                            </div>
+                        </div>
+
+                        <!-- 星座ダイス -->
+                        <div class="dice-box flex flex-col items-center">
+                            <span class="text-[11px] sm:text-xs font-bold text-purple-300 mb-1.5">② 星座（どのように）</span>
+                            <div id="dice-sign-card" class="w-full aspect-square max-w-[140px] rounded-2xl bg-gradient-to-br from-purple-900 to-slate-900 border-2 border-purple-400/70 flex flex-col items-center justify-center p-2 shadow-lg">
+                                <div id="res-sign-symbol" class="text-3xl sm:text-5xl text-purple-300 mb-1">♈</div>
+                                <div id="res-sign-name" class="font-mincho text-sm sm:text-lg font-bold text-white">牡羊座</div>
+                            </div>
+                        </div>
+
+                        <!-- ハウスダイス -->
+                        <div class="dice-box flex flex-col items-center">
+                            <span class="text-[11px] sm:text-xs font-bold text-emerald-300 mb-1.5">③ ハウス（どこで）</span>
+                            <div id="dice-house-card" class="w-full aspect-square max-w-[140px] rounded-2xl bg-gradient-to-br from-emerald-900 to-slate-900 border-2 border-emerald-400/70 flex flex-col items-center justify-center p-2 shadow-lg">
+                                <div id="res-house-symbol" class="text-2xl sm:text-4xl font-mincho font-bold text-emerald-300 mb-1">1H</div>
+                                <div id="res-house-name" class="font-mincho text-sm sm:text-lg font-bold text-white">第1ハウス</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 個別のダイス解説 -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="bg-slate-900/80 border border-amber-500/30 rounded-xl p-4">
+                            <div class="text-xs font-bold text-amber-300 mb-1">🪐 天体のメッセージ</div>
+                            <h4 id="detail-planet-title" class="font-bold text-base text-white mb-1">太陽：自己実現・輝き</h4>
+                            <p id="detail-planet-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+                        <div class="bg-slate-900/80 border border-purple-500/30 rounded-xl p-4">
+                            <div class="text-xs font-bold text-purple-300 mb-1">♈ 星座のスタイル</div>
+                            <h4 id="detail-sign-title" class="font-bold text-base text-white mb-1">牡羊座：情熱・スタート</h4>
+                            <p id="detail-sign-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+                        <div class="bg-slate-900/80 border border-emerald-500/30 rounded-xl p-4">
+                            <div class="text-xs font-bold text-emerald-300 mb-1">🏛️ ハウスの舞台</div>
+                            <h4 id="detail-house-title" class="font-bold text-base text-white mb-1">第1ハウス：自分自身</h4>
+                            <p id="detail-house-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+                        </div>
+                    </div>
+
+                    <!-- 自分で考えるメモ欄（思考を促す＆自動保存） -->
+                    <div class="bg-indigo-950/50 border border-indigo-400/30 rounded-xl p-4 space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <label for="user-reading-note" class="block text-xs font-bold text-indigo-200">✍️ あなたの直感メモ（まずは自分の言葉でつなげてみよう！）：</label>
+                            <span id="note-save-status" class="text-[11px] text-emerald-300">ブラウザに自動保存されます</span>
+                        </div>
+                        <textarea id="user-reading-note" rows="2" oninput="handleReadingNoteInput()" placeholder="出た3つのシンボルを見て、最初にパッと浮かんだイメージや言葉を書き留めてみましょう..." class="w-full bg-slate-950/70 border border-indigo-500/30 rounded-lg p-2.5 text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purple-400"></textarea>
+                        <div id="saved-note-preview" class="hidden bg-slate-950/80 border border-emerald-500/30 rounded-lg px-3 py-2 text-xs text-slate-200">
+                            <span class="text-emerald-300 font-bold mr-1.5">📌 記録中の直感メモ：</span>
+                            <span id="saved-note-text"></span>
+                        </div>
+                    </div>
+
+                    <!-- 3つの出目の総合アドバイス -->
+                    <div class="bg-gradient-to-br from-indigo-950 via-purple-950/80 to-slate-900 border-2 border-amber-300/50 rounded-2xl p-5 sm:p-6 shadow-xl">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-mincho text-lg sm:text-xl font-bold text-amber-200 flex items-center gap-2">
+                                <span>🌟</span> 3つの出目からの総合リーディング・アドバイス
+                            </h3>
+                            <span id="advice-genre-tag" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/40">日常リーディング</span>
+                        </div>
+                        <div id="combined-advice-content" class="space-y-3 text-sm text-slate-100 leading-relaxed">
+                            <!-- JSで動的に生成 -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- 5. アストロダイスクイズ100問 -->
+        <!-- ========================================== -->
+        <section id="sec-quiz" class="tab-content hidden space-y-6">
+            <div class="glass-card rounded-2xl p-5 sm:p-8">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6 pb-4 border-b border-indigo-500/30">
+                    <div>
+                        <h2 class="font-mincho text-2xl font-bold text-amber-200 flex items-center gap-2">
+                            <span>🎓</span> アストロダイス・マスタークイズ（全100問）
+                        </h2>
+                        <p class="text-xs sm:text-sm text-slate-300 mt-1">
+                            天体・星座・ハウスの基礎から、実践リーディングの応用まで100問収録！
+                        </p>
+                    </div>
+                    <div class="bg-slate-900/80 px-4 py-2 rounded-xl border border-amber-400/30 text-right shrink-0">
+                        <div class="text-xs text-slate-400">現在のスコア</div>
+                        <div class="text-lg font-bold text-amber-300">
+                            <span id="quiz-score">0</span> <span class="text-xs text-slate-300">問正解 / </span><span id="quiz-answered">0</span> <span class="text-xs text-slate-300">問中</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- クイズ進行コントロール -->
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full" id="quiz-num-badge">第 1 問 / 100問</span>
+                        <span class="text-xs text-indigo-300 font-bold" id="quiz-category-badge">カテゴリー：天体</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-xs text-slate-400">問題ジャンプ:</label>
+                        <select id="quiz-jump-select" onchange="jumpToQuiz(this.value)" class="bg-slate-900 border border-indigo-500/40 rounded px-2 py-1 text-xs text-white">
+                            <!-- JSで1〜100を生成 -->
+                        </select>
+                        <button onclick="resetQuiz()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded border border-slate-600">
+                            最初から
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 問題文 -->
+                <div class="bg-slate-900/80 border border-indigo-400/30 rounded-xl p-5 mb-5">
+                    <p id="quiz-question-text" class="text-base sm:text-lg font-bold text-white leading-relaxed">
+                        読み込み中...
+                    </p>
+                </div>
+
+                <!-- 選択肢 -->
+                <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+                    <!-- JSで4択ボタン生成 -->
+                </div>
+
+                <!-- 解説ボックス -->
+                <div id="quiz-feedback" class="hidden rounded-xl p-4 mb-5 border">
+                    <div id="quiz-feedback-title" class="font-bold text-base mb-1"></div>
+                    <p id="quiz-feedback-desc" class="text-xs sm:text-sm text-slate-200 leading-relaxed"></p>
+                </div>
+
+                <!-- 次へ・前へボタン -->
+                <div class="flex justify-between items-center pt-2">
+                    <button onclick="prevQuiz()" id="quiz-prev-btn" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sm font-bold text-slate-200 disabled:opacity-40">
+                        ← 前の問題
+                    </button>
+                    <button onclick="nextQuiz()" id="quiz-next-btn" class="px-6 py-2.5 rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-sm font-bold text-white shadow-lg">
+                        次の問題へ →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="glass-card border-t border-indigo-500/20 py-4 text-center text-xs text-slate-400 mt-8">
+        <p>✦ 星々の導き - アストロダイス講座＆実践アプリ ✦</p>
+    </footer>
+
+    <script>
+        // ==========================================
+        // データ定義：天体12・星座12・ハウス12
+        // ==========================================
+        const PLANETS = [
+            { id: 'sun', symbol: '☉', name: '太陽', keyword: '自己実現・目的・輝き・主体性', desc: 'あなたの中心となる意志や人生の目的を表します。「主役として堂々と輝くこと」「自分らしく生きること」を促す力強いエネルギーです。', spiritual: '魂の核となる神聖な光。あなたがこの世界で表現すべき本質的な輝き。', life: '人生のメインテーマや、あなたがリーダーシップを発揮すべき重要な方向性。', daily: '自信を持って行動すること、注目を集めること、自分の意見をハッキリ伝えること。' },
+            { id: 'moon', symbol: '☽', name: '月', keyword: '感情・安心感・無意識・プライベート', desc: '素の自分、心の揺れ動き、安心できる居場所を表します。理屈ではなく「心がどう感じているか」を大切にするよう伝えています。', spiritual: 'インナーチャイルドや過去生からの記憶、繊細な魂の感受性。', life: '心の土台となるライフスタイル、家族や居場所、感情の癒やし。', daily: '気分や体調の変化、リラックスすること、身近な人との優しい時間。' },
+            { id: 'mercury', symbol: '☿', name: '水星', keyword: '知性・コミュニケーション・情報・移動', desc: '言葉、学び、伝達、思考の働きを表します。誰かと話したり、情報を集めたり、アイデアを整理することで道が開けるサインです。', spiritual: '宇宙の叡智を受け取るアンテナ。言葉やサインを通じた高次からのメッセージ。', life: '学び直し、スキルの習得、発信活動や人とのネットワークづくり。', daily: '連絡・会話・SNS、ちょっとした外出、調べものや書類の整理。' },
+            { id: 'venus', symbol: '♀', name: '金星', keyword: '愛・喜び・美意識・豊かさ・調和', desc: '「好き！」「心地よい！」と感じるワクワクのエネルギーです。恋愛、芸術、美味しいもの、金運や人間関係の調和をもたらします。', spiritual: '無条件の愛と美の波動。魂が純粋に喜び、満たされる感覚。', life: '愛する人との関係性、自分の才能や魅力を活かした豊かさの循環。', daily: '楽しいお誘い、おしゃれや美容、趣味を楽しむこと、ちょっとした臨時収入や喜び。' },
+            { id: 'mars', symbol: '♂', name: '火星', keyword: '情熱・行動力・勇気・突破力・怒り', desc: '迷いを断ち切り、行動を起こすための熱いエネルギーです。勇気を出して一歩踏み出す時、あるいは怒りの感情を建設的に使う時を示します。', spiritual: '魂の衝動を現実に具現化する聖なる炎。恐れを超える勇気。', life: '新しい挑戦、独立、自分の境界線を守り道を切り拓く決断。', daily: 'スピード感ある行動、スポーツや運動、情熱的なアプローチ、焦りやイライラのケア。' },
+            { id: 'jupiter', symbol: '♃', name: '木星', keyword: '拡大・発展・幸運・寛容・学び', desc: '物事を大きく広げ、肯定し、チャンスをもたらす最大の吉星です。「もっと大丈夫！」「視野を広げて挑戦しよう」と背中を押しています。', spiritual: '宇宙の恩寵と大いなる信頼。すべては最善に向かっているという導き。', life: 'ステージアップ、海外や高度な学び、精神的な成長と豊かな発展。', daily: 'ラッキーな出来事、人の好意に甘えること、おおらかな気持ちで受け入れること。' },
+            { id: 'saturn', symbol: '♄', name: '土星', keyword: '課題・責任・基盤づくり・忍耐・時間', desc: '現実的なルールや課題を与え、本物の実力をつけさせる星です。地道な努力や整理整頓をすることで、揺るぎない土台が完成します。', spiritual: '魂の成熟のための大切なレッスン。現実世界で形にする責任とグラウンディング。', life: '長期的な目標達成、プロフェッショナルとしての確立、不要なものの手放し。', daily: 'コツコツ作業すること、約束や時間を守ること、計画の見直しと現実的な対処。' },
+            { id: 'uranus', symbol: '♅', name: '天王星', keyword: '改革・自由・ひらめき・独立・変化', desc: 'これまでの常識や枠を打ち破り、新しい風を吹き込む星です。予想外のハプニングや突然のひらめきが、あなたを自由へと導きます。', spiritual: '目覚め（覚醒）の電撃。古いカルマや思い込みからの解放と高次のインスピレーション。', life: '人生の方向転換、独立・フリーランス、自分だけのオリジナリティの確立。', daily: '予定変更、デジタルや最新技術の活用、いつもと違う選択をしてみること。' },
+            { id: 'neptune', symbol: '♆', name: '海王星', keyword: '直感・夢・癒やし・スピリチュアル・境界の溶解', desc: '目に見えない世界、インスピレーション、芸術、無条件の癒やしを表します。理屈を手放し、直感や夢を信じて流れに委ねる時です。', spiritual: 'ワンネス（すべてとつながる感覚）、夢や瞑想からの啓示、深い魂の浄化。', life: 'アートや癒やしの仕事、理想のビジョンを描くこと、奉仕と愛の精神。', daily: '直感を信じる、音楽や映画に浸る、睡眠をたっぷり取る、曖昧さを楽しむ。' },
+            { id: 'pluto', symbol: '♇', name: '冥王星', keyword: '変容・再生・徹底・底力・手放し', desc: '一度ゼロにして、まったく新しい自分に生まれ変わる「破壊と再生」の星です。表面的なごまかしが効かない、究極の本質を突きつけます。', spiritual: '魂の深い変容（メタモルフォーゼ）。古い自分を脱ぎ捨て、真の力を取り戻すプロセス。', life: '人生の劇的な転換点、徹底的に一つのことを極める覚悟、深い絆。', daily: '断捨離、徹底的な集中、隠れていた本音に気づくこと、根本からのリセット。' },
+            { id: 'northnode', symbol: '☊', name: 'ドラゴンヘッド', keyword: '今世の課題・ご縁・未来への扉・成長', desc: '太陽と月の軌道が交わるポイントで、「今世で魂が向かうべき新しい方向」や「不思議なご縁」を表します。少し不慣れでも挑戦する価値がある領域です。', spiritual: '魂の羅針盤が指し示す未来の使命。ソウルメイトとの出会いや導かれるご縁。', life: 'これから開拓していく新しいテーマ、人とのご縁によって引き上げられるチャンス。', daily: '新しいコミュニティへの参加、初めての体験、人からの紹介やご縁に乗ること。' },
+            { id: 'southnode', symbol: '☋', name: 'ドラゴンテイル', keyword: '過去生・慣れ親しんだ才能・手放し・無意識の癖', desc: 'すでに身につけている得意なことや、過去からのパターンを表します。自然にできてしまうことですが、そこに留まりすぎず次に進むヒントも秘めています。', spiritual: '過去生から持ち越した魂の記憶とギフト。もう卒業すべき古いパターンの手放し。', life: '生まれ持った才能の活用と、過去の執着を解き放って軽やかになること。', daily: '昔からの習慣、得意分野で人を助けること、過去のやり方に固執しないこと。' }
+        ];
+
+        const SIGNS = [
+            { id: 'aries', symbol: '♈', name: '牡羊座', element: '火', keyword: '直感・スピード・開拓・純粋さ', desc: '生まれたての赤ちゃんのように、迷わず真っ直ぐ突き進むエネルギー。「まずやってみる！」というスピード感と情熱が鍵になります。' },
+            { id: 'taurus', symbol: '♉', name: '牡牛座', element: '地', keyword: '五感・安定・マイペース・豊かさ', desc: '自分の五感で確かめながら、じっくり着実に味わうエネルギー。焦らず自分のペースを守り、心地よさや本物の価値を大切にします。' },
+            { id: 'gemini', symbol: '♊', name: '双子座', element: '風', keyword: '好奇心・軽やかさ・言葉・マルチ', desc: '風のように軽やかに情報を集め、人とつながるエネルギー。深刻にならず「面白そう！」という好奇心で2つ以上のことを同時に楽しめます。' },
+            { id: 'cancer', symbol: '♋', name: '蟹座', element: '水', keyword: '共感・愛情・仲間・守る力', desc: '大切な人や身内を深い愛情で包み込み、育てるエネルギー。心のつながりや共感を大切にし、安心できる居場所を作ります。' },
+            { id: 'leo', symbol: '♌', name: '獅子座', element: '火', keyword: '自己表現・創造・誇り・ドラマチック', desc: '太陽のように堂々と自分を表現し、人生を楽しむエネルギー。遠慮せず「私が主役！」と胸を張ってクリエイティブに輝きます。' },
+            { id: 'virgo', symbol: '♍', name: '乙女座', element: '地', keyword: '分析・整える・奉仕・細やかさ', desc: '細部まで気を配り、乱れたものを美しく整えるエネルギー。現実的なサポートや分析、健康管理など、役に立つ形で愛を表現します。' },
+            { id: 'libra', symbol: '♎', name: '天秤座', element: '風', keyword: 'バランス・調和・パートナーシップ・洗練', desc: '相手との距離感や全体のバランスを美しく整えるエネルギー。偏りをなくし、客観的な視点や洗練されたコミュニケーションを大切にします。' },
+            { id: 'scorpio', symbol: '♏', name: '蠍座', element: '水', keyword: '深い絆・集中・探究・変容', desc: '表面的な付き合いではなく、対象と深く一体化して本質を極めるエネルギー。一点集中でとことん向き合い、揺るぎない信頼を築きます。' },
+            { id: 'sagittarius', symbol: '♐', name: '射手座', element: '火', keyword: '冒険・自由・哲学・高い理想', desc: 'まだ見ぬ世界へ弓を放つように、高い理想に向かって冒険するエネルギー。細かいことは気にせず、楽観的に視野を広げていきます。' },
+            { id: 'capricorn', symbol: '♑', name: '山羊座', element: '地', keyword: '達成・現実化・誠実・伝統', desc: '山頂を目指して一歩ずつ確実に登りきるエネルギー。結果にこだわり、社会的な信頼や長期的な成果をしっかりと形にします。' },
+            { id: 'aquarius', symbol: '♒', name: '水瓶座', element: '風', keyword: '独自性・未来志向・平等・博愛', desc: '常識にとらわれない自由な発想と、フラットな友情のエネルギー。みんなと同じではなく「自分ならではの個性」を未来に向けて発揮します。' },
+            { id: 'pisces', symbol: '♓', name: '魚座', element: '水', keyword: '受容・癒やし・直感・無条件の愛', desc: 'すべてを優しく受け入れ、溶かし合う海のようなエネルギー。白黒つけずに流れに身を任せ、直感や優しさで周りを癒やします。' }
+        ];
+
+        const HOUSES = [
+            { id: 'h1', num: '1', symbol: '1H', name: '第1ハウス', keyword: '自分自身・第一印象・スタート', desc: 'あなた自身のあり方、外見、行動のスタート地点を表す部屋。「他の誰でもなく、まず自分はどうしたいか？」がテーマになります。' },
+            { id: 'h2', num: '2', symbol: '2H', name: '第2ハウス', keyword: '才能・お金・所有・五感の喜び', desc: 'あなたが持って生まれた資質や才能、収入、大切にしたい価値観を表す部屋。自分のリソース（資産・スキル）を活かす場面です。' },
+            { id: 'h3', num: '3', symbol: '3H', name: '第3ハウス', keyword: '学び・会話・SNS・身近な移動', desc: '日常のコミュニケーション、兄弟や友人との会話、勉強、発信、近所への外出を表す部屋。気軽なやり取りの中にヒントがあります。' },
+            { id: 'h4', num: '4', symbol: '4H', name: '第4ハウス', keyword: '家・家族・心の居場所・ルーツ', desc: '家庭環境、住まい、心からリラックスできるプライベート空間、心の土台を表す部屋。まずは足元や心の安心を整える場面です。' },
+            { id: 'h5', num: '5', symbol: '5H', name: '第5ハウス', keyword: '恋愛・創造・遊び・自己表現', desc: '趣味、クリエイティブな活動、恋愛、子ども、純粋なワクワクを表す部屋。「楽しむこと・生み出すこと」がテーマの舞台です。' },
+            { id: 'h6', num: '6', symbol: '6H', name: '第6ハウス', keyword: '仕事・健康・習慣・メンテナンス', desc: '日々のルーティンワーク、役割、体調管理、生活習慣を表す部屋。日々の暮らしや仕事のやり方を整え、ケアする場面です。' },
+            { id: 'h7', num: '7', symbol: '7H', name: '第7ハウス', keyword: 'パートナー・対人関係・契約', desc: '結婚相手、親友、ビジネスパートナーなど「1対1の重要な人間関係」を表す部屋。相手を通じて自分を知る鏡の舞台です。' },
+            { id: 'h8', num: '8', symbol: '8H', name: '第8ハウス', keyword: '深い絆・継承・共有・変容', desc: '特定の相手との深い結びつき、受け継ぐもの（ギフト・遺産・想い）、心理的な変容を表す部屋。表面を超えた深いやり取りの場です。' },
+            { id: 'h9', num: '9', symbol: '9H', name: '第9ハウス', keyword: '専門知識・旅・精神世界・冒険', desc: '高度な学び、哲学、精神性、遠くへの旅行や未知の世界への挑戦を表す部屋。今の枠を超えて視座を高くする舞台です。' },
+            { id: 'h10', num: '10', symbol: '10H', name: '第10ハウス', keyword: '天職・社会的役割・目標達成', desc: 'キャリア、ライフワーク、社会的な評価や肩書き、目指すゴールを表す部屋。公の場で責任を持って成果を出す舞台です。' },
+            { id: 'h11', num: '11', symbol: '11H', name: '第11ハウス', keyword: '仲間・コミュニティ・未来の希望', desc: '同じ志を持つ友人、サークルやコミュニティ、未来のビジョンを表す部屋。肩書きを外した対等な仲間と夢を語り合う場です。' },
+            { id: 'h12', num: '12', symbol: '12H', name: '第12ハウス', keyword: '潜在意識・癒やし・手放し・見えない世界', desc: '一人の静かな時間、潜在意識、スピリチュアルな領域、過去の手放しを表す部屋。表舞台から少し離れて心を浄化する神聖な場です。' }
+        ];
+
+        // ==========================================
+        // 詳細組み合わせ辞書データ（messages.jsonから読み込み）
+        // ==========================================
+        let DETAILED_COMBINATIONS = {};
+        let isJsonLoaded = false;
+
+        function updateJsonStatusBadge(statusText, toneClass) {
+            const badge = document.getElementById('json-status-badge');
+            if (!badge) return;
+            badge.textContent = statusText;
+            badge.className = `font-bold ${toneClass}`;
+        }
+
+        // messages.json の読み込み処理
+        async function loadMessagesJson() {
+            updateJsonStatusBadge('読み込み中...', 'text-amber-300');
+            try {
+                const response = await fetch('messages.json');
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                const parsed = await response.json();
+                if (!parsed || typeof parsed !== 'object') {
+                    throw new Error('Invalid JSON format');
+                }
+                DETAILED_COMBINATIONS = parsed;
+                isJsonLoaded = true;
+                updateJsonStatusBadge('読み込み完了（該当する出目があれば詳細枠に表示）', 'text-emerald-300');
+                console.log('messages.json の読み込みに成功しました！');
+            } catch (error) {
+                isJsonLoaded = false;
+                updateJsonStatusBadge('未読み込み（GitHub公開時や同一フォルダ配置時に反映・下枠に案内表示）', 'text-indigo-300');
+                console.warn('messages.json が見つからないか、ローカル環境のため読み込めませんでした（基本リーディングは動作します）:', error);
+            }
+        }
+
+        // 直感メモの保存・読み込みヘルパー
+        const READING_NOTE_STORAGE_KEY = 'astro_dice_intuition_note_v1';
+
+        function syncSavedNoteUI(noteValue) {
+            const previewEl = document.getElementById('saved-note-preview');
+            const textEl = document.getElementById('saved-note-text');
+            if (!previewEl || !textEl) return;
+
+            if (noteValue && noteValue.trim() !== '') {
+                textEl.textContent = noteValue;
+                previewEl.classList.remove('hidden');
+            } else {
+                textEl.textContent = '';
+                previewEl.classList.add('hidden');
+            }
+        }
+
+        function handleReadingNoteInput() {
+            const textarea = document.getElementById('user-reading-note');
+            const statusEl = document.getElementById('note-save-status');
+            if (!textarea) return;
+
+            const value = textarea.value;
+            try {
+                localStorage.setItem(READING_NOTE_STORAGE_KEY, value);
+                if (statusEl) {
+                    statusEl.textContent = value.trim() ? '✓ 自動保存しました' : 'ブラウザに自動保存されます';
+                    statusEl.className = 'text-[11px] text-emerald-300';
+                }
+            } catch (err) {
+                if (statusEl) {
+                    statusEl.textContent = '※保存領域にアクセスできませんでした';
+                    statusEl.className = 'text-[11px] text-amber-300';
+                }
+            }
+            syncSavedNoteUI(value);
+        }
+
+        function loadSavedReadingNote() {
+            const textarea = document.getElementById('user-reading-note');
+            if (!textarea) return;
+            try {
+                const saved = localStorage.getItem(READING_NOTE_STORAGE_KEY);
+                if (saved !== null) {
+                    textarea.value = saved;
+                    syncSavedNoteUI(saved);
+                    const statusEl = document.getElementById('note-save-status');
+                    if (statusEl && saved.trim() !== '') {
+                        statusEl.textContent = '✓ 前回のメモを復元しました';
+                    }
+                }
+            } catch (err) {
+                console.warn('直感メモの復元に失敗しました:', err);
+            }
+        }
+
+        // 例題データ（スピリチュアル・ライフ・日常）
+        const EXAMPLES = [
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「私の魂が今世で一番体験したいテーマは何ですか？」', hint: '天体を「魂の本質」、星座を「体験の味わい方」、ハウスを「魂が輝く舞台」として読み解きます。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「ハイヤーセルフ（高次の自分）から今の私へのメッセージは？」', hint: '今のあなたに一番必要な気づきや、手放すべき思い込みが3つのシンボルに表れています。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「今、私の波動を高めて魂を輝かせるためにできることは？」', hint: 'ハウスの場所で、星座のスタイルを取り入れながら、天体のエネルギーを使ってみましょう。' },
+            { category: 'life', badge: 'ライフ', q: '「これからの人生で、私が大切にしていくべきライフワークは？」', hint: '天体が「武器・才能」、星座が「働き方のスタイル」、ハウスが「活躍する分野」を示します。' },
+            { category: 'life', badge: 'ライフ', q: '「今抱えている迷いや壁を乗り越えるための人生のヒントは？」', hint: '天体が「突破口となる鍵」、星座が「心の持ち方」、ハウスが「見直すべき領域」を教えてくれます。' },
+            { category: 'daily', badge: '日常', q: '「今日一日を心地よく過ごすためのラッキーアクションは？」', hint: '難しく考えず、ハウスの場所で、星座っぽい気分で、天体の行動を軽く取り入れてみましょう！' },
+            { category: 'daily', badge: '日常', q: '「気になるあの人（職場・友人・恋人）との関係を良くするコツは？」', hint: '天体が「関係性の鍵」、星座が「接し方の雰囲気」、ハウスが「距離を縮めるシチュエーション」です。' }
+        ];
+
+        // ==========================================
+        // クイズ100問の自動＆精選生成ロジック
+        // ==========================================
+        const QUIZ_DATA = [];
+
+        function generate100Quizzes() {
+            // 1. 基本構造問題 (5問)
+            QUIZ_DATA.push(
+                { cat: '基礎知識', q: 'アストロダイスは、何面体のサイコロをいくつ使って占いますか？', opts: ['12面体を3つ', '6面体を3つ', '12面体を2つ', '20面体を3つ'], ans: 0, exp: 'アストロダイスは「天体・星座・ハウス」それぞれの12面体サイコロを3つ同時に振って占います。' },
+                { cat: '基礎知識', q: 'アストロダイスの組み合わせは全部で何通りありますか？', opts: ['1,728通り', '360通り', '144通り', '1,000通り'], ans: 0, exp: '12（天体）× 12（星座）× 12（ハウス）＝ 1,728通りのメッセージが生まれます。' },
+                { cat: '基礎知識', q: 'リーディングにおいて「天体ダイス」が表す役割は何ですか？', opts: ['何が・誰が（主役やエネルギー）', 'どのように（性質やスタイル）', 'どこで（場面や舞台）', 'いつ（時期やタイミング）'], ans: 0, exp: '天体は「何が・誰が」、星座は「どのように」、ハウスは「どこで」を表します。' },
+                { cat: '基礎知識', q: 'リーディングにおいて「星座ダイス」が表す役割は何ですか？', opts: ['どのように（性質や雰囲気）', '何が（主役）', 'どこで（場面）', '誰と（相手）'], ans: 0, exp: '星座は天体のエネルギーが「どのようなスタイルや雰囲気で表現されるか」を示します。' },
+                { cat: '基礎知識', q: 'リーディングにおいて「ハウスダイス」が表す役割は何ですか？', opts: ['どこで（人生のどの分野・場面）', '何が（主役）', 'どのように（感情）', 'なぜ（理由）'], ans: 0, exp: 'ハウスは出来事が起こる「現場・舞台・人生の領域」を表します。' }
+            );
+
+            // 2. 天体問題 (24問)
+            PLANETS.forEach((p, idx) => {
+                const wrongOpts = PLANETS.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.name);
+                const opts = [p.name, ...wrongOpts].sort(() => 0.5 - Math.random());
+                QUIZ_DATA.push({
+                    cat: '天体',
+                    q: `天体ダイスのシンボル「${p.symbol}」の名前はどれですか？`,
+                    opts: opts,
+                    ans: opts.indexOf(p.name),
+                    exp: `「${p.symbol}」は${p.name}です。キーワードは「${p.keyword}」です。`
+                });
+
+                const wrongKeys = PLANETS.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.keyword);
+                const keyOpts = [p.keyword, ...wrongKeys].sort(() => 0.5 - Math.random());
+                QUIZ_DATA.push({
+                    cat: '天体',
+                    q: `天体「${p.name}（${p.symbol}）」のキーワードとして最も適切なものはどれですか？`,
+                    opts: keyOpts,
+                    ans: keyOpts.indexOf(p.keyword),
+                    exp: `${p.name}は「${p.keyword}」を象徴します。${p.desc}`
+                });
+            });
+
+            // 3. 星座問題 (24問)
+            SIGNS.forEach((s, idx) => {
+                const wrongOpts = SIGNS.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.name);
+                const opts = [s.name, ...wrongOpts].sort(() => 0.5 - Math.random());
+                QUIZ_DATA.push({
+                    cat: '星座',
+                    q: `星座ダイスのシンボル「${s.symbol}」はどの星座ですか？`,
+                    opts: opts,
+                    ans: opts.indexOf(s.name),
+                    exp: `「${s.symbol}」は${s.name}（${s.element}のエレメント）です。`
+                });
+
+                const wrongKeys = SIGNS.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.keyword);
+                const keyOpts = [s.keyword, ...wrongKeys].sort(() => 0.5 - Math.random());
+                QUIZ_DATA.push({
+                    cat: '星座',
+                    q: `星座「${s.name}（${s.symbol}）」の性質を表すキーワードはどれですか？`,
+                    opts: keyOpts,
+                    ans: keyOpts.indexOf(s.keyword),
+                    exp: `${s.name}は「${s.keyword}」というスタイルでエネルギーを表現します。`
+                });
+            });
+
+            // 4. ハウス問題 (24問)
+            HOUSES.forEach((h, idx) => {
+                const wrongKeys = HOUSES.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.keyword);
+                const keyOpts = [h.keyword, ...wrongKeys].sort(() => 0.5 - Math.random());
+                QUIZ_DATA.push({
+                    cat: 'ハウス',
+                    q: `「${h.name}」が表す人生の領域・キーワードはどれですか？`,
+                    opts: keyOpts,
+                    ans: keyOpts.indexOf(h.keyword),
+                    exp: `${h.name}は「${h.keyword}」の舞台を表します。${h.desc}`
+                });
+
+                const wrongNames = HOUSES.filter((_, i) => i !== idx).sort(() => 0.5 - Math.random()).slice(0, 3).map(x => x.name);
+                const nameOpts = [h.name, ...wrongNames].sort(() => 0.5 - Math.random());
+                QUIZ_DATA.push({
+                    cat: 'ハウス',
+                    q: `「${h.keyword}」をテーマとする舞台はどのハウスですか？`,
+                    opts: nameOpts,
+                    ans: nameOpts.indexOf(h.name),
+                    exp: `「${h.keyword}」を担当するのは${h.name}です。`
+                });
+            });
+
+            // 5. 実践・組み合わせリーディング＆作法問題 (残り23問で合計100問に)
+            const extraQuizzes = [
+                { cat: '実践リーディング', q: '【太陽 ☉ × 獅子座 ♌ × 第5ハウス】が出た時の最も自然な解釈は？', opts: ['自分らしく堂々と趣味や創造・恋愛を楽しむ時', '家で静かに過去の反省をする時', '職場の細かい事務作業を一人でこなす時', '遠くへ引っ越して孤独に修行する時'], ans: 0, exp: '太陽（輝き）・獅子座（自己表現）・5ハウス（創造・恋愛・遊び）が重なる、最高にクリエイティブで華やかな組み合わせです！' },
+                { cat: '実践リーディング', q: '【月 ☽ × 蟹座 ♋ × 第4ハウス】が出た時のアドバイスとして適切なものは？', opts: ['家や安心できる居場所で心をゆっくり癒やす', '未知の海外へ一人で冒険に出かける', '大勢の前で激しい議論を戦わせる', '徹底的に断捨離をして人間関係をリセットする'], ans: 0, exp: '月（感情）・蟹座（安心・身内）・4ハウス（家・心の土台）の組み合わせ。まずは自分の心を優しく労わり、安心感を満たすことが最優先です。' },
+                { cat: '実践リーディング', q: '【水星 ☿ × 双子座 ♊ × 第3ハウス】が出た時のサインは？', opts: ['会話やSNSでの発信、身近な学びが幸運を呼ぶ', '言葉を発さず沈黙を貫くべき', '大きな不動産の契約を今すぐ決めるべき', '過去のトラウマと深く向き合うべき'], ans: 0, exp: '水星・双子座・3ハウスはすべてコミュニケーションと知性の象徴！軽やかな会話や情報交換に大きなチャンスがあります。' },
+                { cat: '実践リーディング', q: '【金星 ♀ × 天秤座 ♎ × 第7ハウス】が出た時の意味は？', opts: ['パートナーシップや対人関係に美しい調和と愛が訪れる', '一人で山にこもって修行する', '仕事上の厳しいノルマに追われる', '金銭的なトラブルに警戒する'], ans: 0, exp: '金星（愛・美）・天秤座（調和）・7ハウス（パートナー）という、対人関係や恋愛において非常に喜ばしい組み合わせです。' },
+                { cat: '実践リーディング', q: '【火星 ♂ × 牡羊座 ♈ × 第1ハウス】が出た時のメッセージは？', opts: ['迷わず自分からスタートを切る勇気と行動力', '周りの意見に合わせてじっと待つこと', '過去の思い出に浸って涙を流すこと', '細かいルールに縛られて慎重になること'], ans: 0, exp: '火星（情熱）・牡羊座（スタート）・1ハウス（自分自身）という純粋な行動力の塊！今すぐ一歩踏み出す時です。' },
+                { cat: '実践リーディング', q: '【木星 ♃ × 射手座 ♐ × 第9ハウス】が出た時のメッセージは？', opts: ['視野を大きく広げ、専門的な学びや旅に挑戦する', '小さな部屋に閉じこもって節約する', '日常のルーティンだけを淡々とこなす', '過去の失敗を後悔し続ける'], ans: 0, exp: '木星（拡大）・射手座（冒険）・9ハウス（高度な学び・旅）の組み合わせ。あなたの可能性が大きく広がる素晴らしい追い風です。' },
+                { cat: '実践リーディング', q: '【土星 ♄ × 山羊座 ♑ × 第10ハウス】が出た時のメッセージは？', opts: ['仕事や社会的目標に向けて地道に責任を果たす', 'すべてを投げ出して遊びに出かける', '直感だけで計画を立てずに動く', '他人にすべて任せて自分は休む'], ans: 0, exp: '土星（基盤・責任）・山羊座（達成）・10ハウス（天職・社会）の組み合わせ。時間はかかっても揺るぎない成功を築けます。' },
+                { cat: '実践リーディング', q: '【天王星 ♅ × 水瓶座 ♒ × 第11ハウス】が出た時のメッセージは？', opts: ['常識にとらわれない仲間と未来のビジョンを描く', '昔ながらの伝統やルールに厳格に従う', '家族だけの閉じた世界で過ごす', '一人でコツコツと単純作業をする'], ans: 0, exp: '天王星（改革）・水瓶座（独自性）・11ハウス（仲間・未来）の組み合わせ。新しい時代を創るような刺激的な仲間との出会いやひらめきがあります。' },
+                { cat: '実践リーディング', q: '【海王星 ♆ × 魚座 ♓ × 第12ハウス】が出た時のスピリチュアルな意味は？', opts: ['潜在意識の浄化と、直感・夢からの深い癒やし', '論理的なデータ分析と数字の管理', '競争に勝ってトップに立つこと', '現実的な資産運用の計画を立てること'], ans: 0, exp: '海王星・魚座・12ハウスは目に見えない精神世界の象徴。静かな瞑想や睡眠、芸術に触れることで魂が深く癒やされます。' },
+                { cat: '実践リーディング', q: '【冥王星 ♇ × 蠍座 ♏ × 第8ハウス】が出た時の意味は？', opts: ['深い絆や本質的な変容（生まれ変わり）を経験する', '浅く広い社交辞令の付き合いを楽しむ', '近所のカフェでおしゃべりして気分転換する', '日々の健康管理と掃除をする'], ans: 0, exp: '冥王星・蠍座・8ハウスは「究極の変容と深い結びつき」を表します。古い自分を脱ぎ捨て、本質的な力を取り戻す時です。' },
+                { cat: '実践リーディング', q: 'スピリチュアルリーディングで「ドラゴンヘッド ☊」が出た時、どう読み解きますか？', opts: ['今世で魂が成長するために向かうべき新しいご縁や方向性', 'もう手放すべき古い執着', '単なる偶然で意味はない', '体調不良の警告'], ans: 0, exp: 'ドラゴンヘッドは「魂の羅針盤」です。少し不慣れでも、そちらへ進むことで大きな成長とご縁が待っています。' },
+                { cat: '実践リーディング', q: '日常リーディングで「ドラゴンテイル ☋」が出た時の活かしかたは？', opts: ['すでに持っている得意なスキルや経験を活かして人を助ける', 'まったく経験のない分野にゼロから挑む', '過去の自分をすべて否定する', '新しい人間関係だけを追い求める'], ans: 0, exp: 'ドラゴンテイルは「過去から培ってきた得意分野」。自然にできてしまうあなたの強みを活かすヒントになります。' },
+                { cat: '実践リーディング', q: '「お金や自分の才能の活かし方」を占った時、どのハウスが出ると特に直接的なテーマになりますか？', opts: ['第2ハウス', '第12ハウス', '第4ハウス', '第7ハウス'], ans: 0, exp: '第2ハウスは「自分の資質・才能・収入・所有」を表すハウスです。' },
+                { cat: '実践リーディング', q: '「日々の仕事や健康習慣」について占った時、最も関連が深いハウスはどれですか？', opts: ['第6ハウス', '第9ハウス', '第5ハウス', '第1ハウス'], ans: 0, exp: '第6ハウスは「日々の労働・役割・健康管理・生活習慣」を表す部屋です。' },
+                { cat: '実践リーディング', q: '12星座の「火のエレメント（情熱・直感）」に属する3つの星座はどれですか？', opts: ['牡羊座・獅子座・射手座', '牡牛座・乙女座・山羊座', '双子座・天秤座・水瓶座', '蟹座・蠍座・魚座'], ans: 0, exp: '火のエレメントは「牡羊座・獅子座・射手座」で、情熱や直感、行動力を表します。' },
+                { cat: '実践リーディング', q: '12星座の「地のエレメント（現実・安定）」に属する3つの星座はどれですか？', opts: ['牡牛座・乙女座・山羊座', '牡羊座・獅子座・射手座', '双子座・天秤座・水瓶座', '蟹座・蠍座・魚座'], ans: 0, exp: '地のエレメントは「牡牛座・乙女座・山羊座」で、現実的な形づくりや五感、安定を表します。' },
+                { cat: '実践リーディング', q: '12星座の「風のエレメント（知性・コミュニケーション）」に属する3つの星座はどれですか？', opts: ['双子座・天秤座・水瓶座', '牡羊座・獅子座・射手座', '牡牛座・乙女座・山羊座', '蟹座・蠍座・魚座'], ans: 0, exp: '風のエレメントは「双子座・天秤座・水瓶座」で、言葉、情報、客観性、自由を表します。' },
+                { cat: '実践リーディング', q: '12星座の「水のエレメント（感情・共感）」に属する3つの星座はどれですか？', opts: ['蟹座・蠍座・魚座', '牡羊座・獅子座・射手座', '牡牛座・乙女座・山羊座', '双子座・天秤座・水瓶座'], ans: 0, exp: '水のエレメントは「蟹座・蠍座・魚座」で、感情のつながり、共感、癒やしを表します。' },
+                { cat: '作法・浄化', q: 'アストロダイスを振る時のマナーとして最も大切なことはどれですか？', opts: ['同じ質問で気に入らない目が出ても、すぐには振り直さない', '良い目が出るまで何回でも連続で振り直す', '質問を決めずに適当に投げる', '他の人に勝手に出目を決めさせる'], ans: 0, exp: '同じ問いに対して何度も振り直すとメッセージが曇ります。最初に出た目を大切に受け止めましょう。' },
+                { cat: '作法・浄化', q: 'アクリル製などのアストロダイスの浄化方法として「避けたほうがよい」ものはどれですか？', opts: ['塩水につける・長時間の直射日光', '満月の光に当てる（月光浴）', '水晶クラスターの上に乗せる', 'ホワイトセージの煙にくぐらせる'], ans: 0, exp: '塩分や強い紫外線はダイスの表面を傷めたり変色させたりすることがあるため避けましょう。' },
+                { cat: '実践リーディング', q: 'ライフリーディングで「土星 ♄」が出た時、前向きにどう捉えるべきですか？', opts: ['人生の揺るぎない土台を作るための大切なステップ', '何をやっても無駄だという不吉な予言', 'すぐにすべてを諦めるべきサイン', '他人のせいにすべき状況'], ans: 0, exp: '土星は「現実化の星」。地道に取り組むことで、誰にも奪われない本物の実力と安定が手に入ります。' },
+                { cat: '実践リーディング', q: '【金星 ♀ × 牡牛座 ♉ × 第2ハウス】が出た時のラッキーアクションは？', opts: ['美味しいものを味わったり、自分の才能を活かして豊かさを楽しむ', '睡眠を削ってハードワークをする', '人間関係をすべて断ち切る', '理屈だけで感情を抑え込む'], ans: 0, exp: '金星・牡牛座・2ハウスはすべて「五感の喜び・豊かさ・才能」の象徴！自分を喜ばせることで運気が急上昇します。' },
+                { cat: '実践リーディング', q: 'アストロダイスを「3つの文章」としてつなげる基本の順番はどれですか？', opts: ['【天体】が、【星座】のスタイルで、【ハウス】の場面に現れる', '【ハウス】が、【天体】を食べて、【星座】になる', '【星座】のせいで、【ハウス】が壊れて、【天体】が消える', '順番は存在せず、1つだけ読めばよい'], ans: 0, exp: '「【天体（何が）】が、【星座（どのように）】のスタイルで、【ハウス（どこで）】の場面に現れる」とつなげるとスムーズに読み解けます！' }
+            ];
+
+            QUIZ_DATA.push(...extraQuizzes);
+        }
+
+        // ==========================================
+        // アプリ状態管理
+        // ==========================================
+        let currentTab = 'intro';
+        let currentDictType = 'planets';
+        let currentPracticeMode = 'free';
+        let currentGenre = 'daily';
+        let selectedExampleIndex = 0;
+
+        // クイズ状態
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+        let answeredQuizzes = new Set();
+
+        // ==========================================
+        // 初期化処理
+        // ==========================================
+        window.onload = async function() {
+            await loadMessagesJson();
+            loadSavedReadingNote();
+            renderDict('planets');
+            renderExamples('all');
+            generate100Quizzes();
+            initQuizUI();
+        };
+
+        // タブ切り替え
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('sec-' + tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('bg-slate-900/60');
+            });
+            const activeBtn = document.getElementById('tab-' + tabId);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('bg-slate-900/60');
+        }
+
+        // ==========================================
+        // 2. 図鑑描画
+        // ==========================================
+        function filterDict(type) {
+            currentDictType = type;
+            document.querySelectorAll('.dict-sub-btn').forEach(btn => {
+                btn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800/60 text-slate-300 border border-slate-600/50 transition-all';
+            });
+            const activeBtn = document.getElementById('dict-btn-' + type);
+            if (type === 'planets') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50';
+            if (type === 'signs') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-purple-500/20 text-purple-200 border border-purple-400/50';
+            if (type === 'houses') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50';
+
+            renderDict(type);
+        }
+
+        function renderDict(type) {
+            const grid = document.getElementById('dict-grid');
+            grid.innerHTML = '';
+
+            let list = [];
+            let accentColor = '';
+            if (type === 'planets') { list = PLANETS; accentColor = 'amber'; }
+            if (type === 'signs') { list = SIGNS; accentColor = 'purple'; }
+            if (type === 'houses') { list = HOUSES; accentColor = 'emerald'; }
+
+            list.forEach(item => {
+                const badgeHtml = item.element ? `<span class="text-[10px] px-2 py-0.5 rounded bg-purple-900/80 text-purple-200 border border-purple-400/30">${item.element}のエレメント</span>` : '';
+                const card = document.createElement('div');
+                card.className = `bg-slate-900/75 border border-${accentColor}-500/30 rounded-xl p-4 hover:border-${accentColor}-400 transition-all flex flex-col justify-between`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl sm:text-3xl text-${accentColor}-300 font-mincho">${item.symbol}</span>
+                                <h3 class="font-mincho text-lg font-bold text-white">${item.name}</h3>
+                            </div>
+                            ${badgeHtml}
+                        </div>
+                        <div class="text-xs font-bold text-${accentColor}-200 bg-${accentColor}-950/50 px-2.5 py-1 rounded mb-2.5">
+                            ${item.keyword}
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed">${item.desc}</p>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // ==========================================
+        // 4. 実践リーディング機能
+        // ==========================================
+        function setPracticeMode(mode) {
+            currentPracticeMode = mode;
+            const freeBtn = document.getElementById('mode-free-btn');
+            const exBtn = document.getElementById('mode-example-btn');
+            const freeArea = document.getElementById('practice-free-area');
+            const exArea = document.getElementById('practice-example-area');
+
+            if (mode === 'free') {
+                freeBtn.className = 'py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 border-amber-400 bg-amber-500/20 text-amber-200 transition-all';
+                exBtn.className = 'py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border border-indigo-500/40 bg-slate-900/60 text-slate-300 hover:bg-slate-800 transition-all';
+                freeArea.classList.remove('hidden');
+                exArea.classList.add('hidden');
+            } else {
+                exBtn.className = 'py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border-2 border-purple-400 bg-purple-500/20 text-purple-200 transition-all';
+                freeBtn.className = 'py-3 px-4 rounded-xl font-bold text-xs sm:text-sm border border-indigo-500/40 bg-slate-900/60 text-slate-300 hover:bg-slate-800 transition-all';
+                exArea.classList.remove('hidden');
+                freeArea.classList.add('hidden');
+            }
+        }
+
+        function selectGenre(genre) {
+            currentGenre = genre;
+            document.querySelectorAll('.genre-btn').forEach(btn => {
+                btn.className = 'genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600';
+            });
+            document.getElementById('genre-' + genre).className = 'genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white border border-purple-400';
+        }
+
+        function renderExamples(filter) {
+            const listEl = document.getElementById('example-list');
+            listEl.innerHTML = '';
+            EXAMPLES.forEach((ex, idx) => {
+                if (filter !== 'all' && ex.category !== filter) return;
+                const btn = document.createElement('button');
+                btn.className = 'text-left p-3 rounded-lg bg-slate-950/70 hover:bg-indigo-950/80 border border-indigo-500/30 transition-all';
+                btn.onclick = () => selectExample(idx);
+                btn.innerHTML = `
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-900 text-purple-200">${ex.badge}</span>
+                    <p class="text-xs font-bold text-slate-200 mt-1 line-clamp-2">${ex.q}</p>
+                `;
+                listEl.appendChild(btn);
+            });
+        }
+
+        function filterExamples(cat) {
+            renderExamples(cat);
+        }
+
+        function selectExample(idx) {
+            selectedExampleIndex = idx;
+            const ex = EXAMPLES[idx];
+            document.getElementById('ex-badge').textContent = ex.badge;
+            document.getElementById('ex-question-text').textContent = ex.q;
+            document.getElementById('ex-hint-text').textContent = '💡 読み解きの視点：' + ex.hint;
+        }
+
+        function rollAstroDice() {
+            const resultContainer = document.getElementById('dice-result-container');
+            resultContainer.classList.remove('hidden');
+
+            const pCard = document.getElementById('dice-planet-card');
+            const sCard = document.getElementById('dice-sign-card');
+            const hCard = document.getElementById('dice-house-card');
+
+            // アニメーション開始
+            pCard.classList.add('dice-rolling');
+            sCard.classList.add('dice-rolling');
+            hCard.classList.add('dice-rolling');
+
+            const rollBtn = document.getElementById('roll-btn');
+            rollBtn.disabled = true;
+            rollBtn.classList.add('opacity-60');
+
+            setTimeout(() => {
+                pCard.classList.remove('dice-rolling');
+                sCard.classList.remove('dice-rolling');
+                hCard.classList.remove('dice-rolling');
+                rollBtn.disabled = false;
+                rollBtn.classList.remove('opacity-60');
+
+                // ランダム抽出
+                const p = PLANETS[Math.floor(Math.random() * PLANETS.length)];
+                const s = SIGNS[Math.floor(Math.random() * SIGNS.length)];
+                const h = HOUSES[Math.floor(Math.random() * HOUSES.length)];
+
+                // ダイス表示更新
+                document.getElementById('res-planet-symbol').textContent = p.symbol;
+                document.getElementById('res-planet-name').textContent = p.name;
+
+                document.getElementById('res-sign-symbol').textContent = s.symbol;
+                document.getElementById('res-sign-name').textContent = s.name;
+
+                document.getElementById('res-house-symbol').textContent = h.symbol;
+                document.getElementById('res-house-name').textContent = h.name;
+
+                // 個別詳細更新
+                const detailPlanetTitle = document.getElementById('detail-planet-title');
+                const detailPlanetDesc = document.getElementById('detail-planet-desc');
+                if (detailPlanetTitle) detailPlanetTitle.textContent = `${p.name}（${p.symbol}）：${p.keyword}`;
+                if (detailPlanetDesc) detailPlanetDesc.textContent = p.desc;
+
+                const detailSignTitle = document.getElementById('detail-sign-title');
+                const detailSignDesc = document.getElementById('detail-sign-desc');
+                if (detailSignTitle) detailSignTitle.textContent = `${s.name}（${s.symbol}）：${s.keyword}`;
+                if (detailSignDesc) detailSignDesc.textContent = s.desc;
+
+                const detailHouseTitle = document.getElementById('detail-house-title');
+                const detailHouseDesc = document.getElementById('detail-house-desc');
+                if (detailHouseTitle) detailHouseTitle.textContent = `${h.name}（${h.symbol}）：${h.keyword}`;
+                if (detailHouseDesc) detailHouseDesc.textContent = h.desc;
+
+                // 保存済みの直感メモを反映（消さずに結果と一緒に確認できるようにする）
+                loadSavedReadingNote();
+
+                // 総合アドバイス生成
+                generateCombinedAdvice(p, s, h);
+
+                // スムーズに結果へスクロール
+                resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }, 650);
+        }
+
+        // ==========================================
+        // 詳細組み合わせテキストの整形ヘルパー
+        // ==========================================
+        function formatDetailedMessage(rawHtml) {
+            if (!rawHtml) return '';
+            // <br>で分割して、最初のメイン文章と各項目（性格・恋愛など）を綺麗に表示
+            const parts = rawHtml.split('<br>').map(part => part.trim()).filter(part => part !== '');
+            if (parts.length === 0) return '';
+
+            const mainMsg = parts[0];
+            const items = parts.slice(1);
+
+            let itemsHtml = '';
+            if (items.length > 0) {
+                itemsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 pt-3 border-t border-amber-400/20">`;
+                items.forEach(item => {
+                    // 「(性格)：...」や「（恋愛）：...」などをバッジ風に整形
+                    const match = item.match(/^[（\(]([^）\)]+)[）\)][：:]\s*(.*)$/);
+                    if (match) {
+                        itemsHtml += `
+                            <div class="bg-slate-950/60 rounded-lg px-3 py-2 border border-indigo-500/20 flex items-start gap-2">
+                                <span class="text-[11px] font-bold px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 border border-amber-400/30 shrink-0 mt-0.5">${escapeHtml(match[1])}</span>
+                                <span class="text-xs text-slate-200 leading-relaxed">${escapeHtml(match[2])}</span>
+                            </div>
+                        `;
+                    } else {
+                        itemsHtml += `
+                            <div class="bg-slate-950/60 rounded-lg px-3 py-2 border border-indigo-500/20 text-xs text-slate-200">
+                                ${escapeHtml(item)}
+                            </div>
+                        `;
+                    }
+                });
+                itemsHtml += `</div>`;
+            }
+
+            return `
+                <div class="bg-gradient-to-r from-amber-950/50 via-purple-950/50 to-indigo-950/50 border border-amber-400/40 rounded-xl p-4 mt-3 shadow-inner">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-amber-300 mb-2">
+                        <span>✨</span> <span>【messages.json 詳細リーディング】3つの組み合わせメッセージ</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-white leading-relaxed font-medium">
+                        ${escapeHtml(mainMsg)}
+                    </p>
+                    ${itemsHtml}
+                </div>
+            `;
+        }
+
+        function buildJsonPlaceholderCard(p, s, h) {
+            const statusMessage = isJsonLoaded
+                ? `この組み合わせ（<code class="text-amber-200">${p.id} → ${s.id} → ${h.num}</code>）のデータはまだ <code class="text-amber-200">messages.json</code> に登録されていません。`
+                : `同じフォルダに <code class="text-amber-200">messages.json</code> を置くと、この枠内に「性格・恋愛・相手の気持ち・場所・方向・雑貨・アロマ」などの詳細結果が表示されます（現在の出目キー：<code class="text-amber-200">${p.id} / ${s.id} / ${h.num}</code>）。`;
+
+            return `
+                <div class="bg-slate-950/60 border border-dashed border-indigo-400/40 rounded-xl p-4 mt-3">
+                    <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-200 mb-1">
+                        <span>📄</span> <span>【messages.json 詳細結果の表示エリア】</span>
+                    </div>
+                    <p class="text-xs text-slate-300 leading-relaxed">
+                        ${statusMessage}
+                    </p>
+                </div>
+            `;
+        }
+
+        function generateCombinedAdvice(p, s, h) {
+            let activeGenre = currentGenre;
+            let questionText = document.getElementById('user-question').value.trim();
+
+            if (currentPracticeMode === 'example') {
+                const ex = EXAMPLES[selectedExampleIndex];
+                activeGenre = ex.category;
+                questionText = ex.q;
+            }
+
+            const genreLabels = {
+                daily: '☕ 日常リーディング',
+                life: '🌱 ライフリーディング',
+                spiritual: '🕊️ スピリチュアルリーディング'
+            };
+            document.getElementById('advice-genre-tag').textContent = genreLabels[activeGenre];
+
+            // 登録済みの詳細データ（天体×星座×ハウス）があるかチェック
+            let detailedCombinationHtml = '';
+            if (DETAILED_COMBINATIONS[p.id] && DETAILED_COMBINATIONS[p.id][s.id] && DETAILED_COMBINATIONS[p.id][s.id][h.num]) {
+                const rawText = DETAILED_COMBINATIONS[p.id][s.id][h.num];
+                detailedCombinationHtml = formatDetailedMessage(rawText);
+            } else {
+                detailedCombinationHtml = buildJsonPlaceholderCard(p, s, h);
+            }
+
+            let specificPerspective = '';
+            if (activeGenre === 'spiritual') {
+                specificPerspective = `
+                    <div class="bg-purple-950/60 border border-purple-400/30 rounded-xl p-3.5 mt-3">
+                        <div class="text-xs font-bold text-purple-200 mb-1">🕊️ 魂・スピリチュアルの視点からのメッセージ</div>
+                        <p class="text-xs sm:text-sm text-slate-200">
+                            あなたの魂は今、<strong>「${h.name}（${h.keyword.split('・')[0]}）」</strong>という神聖な学びの舞台において、
+                            <strong>${p.spiritual}</strong>を体験しようとしています。
+                            頭で考えすぎず、<strong>${s.name}</strong>のような「${s.keyword.split('・')[0]}と${s.keyword.split('・')[1]}」の波動に心をチューニングすることで、ハイヤーセルフからの導きがスムーズに受け取れます。
+                        </p>
+                    </div>
+                `;
+            } else if (activeGenre === 'life') {
+                specificPerspective = `
+                    <div class="bg-emerald-950/50 border border-emerald-400/30 rounded-xl p-3.5 mt-3">
+                        <div class="text-xs font-bold text-emerald-200 mb-1">🌱 人生の転機・ライフリーディングの視点</div>
+                        <p class="text-xs sm:text-sm text-slate-200">
+                            人生の大きな流れの中で、<strong>「${h.name}（${h.keyword}）」</strong>の領域を育てることが今の重要テーマです。
+                            あなたの中にある<strong>${p.life}</strong>を信じて、<strong>${s.name}</strong>らしい「${s.keyword}」の姿勢で歩んでみてください。それが長期的な実りにつながります。
+                        </p>
+                    </div>
+                `;
+            } else {
+                specificPerspective = `
+                    <div class="bg-amber-950/40 border border-amber-400/30 rounded-xl p-3.5 mt-3">
+                        <div class="text-xs font-bold text-amber-200 mb-1">☕ 今日のアクション・日常リーディングのヒント</div>
+                        <p class="text-xs sm:text-sm text-slate-200">
+                            今日意識すると良い場所は<strong>「${h.name}（${h.keyword.split('・')[0]}や${h.keyword.split('・')[1]}の場面）」</strong>です！
+                            そこでは<strong>${s.name}</strong>のように「${s.keyword.split('・')[0]}」を心がけながら、<strong>${p.daily}</strong>を取り入れてみると、物事が心地よく動き出します。
+                        </p>
+                    </div>
+                `;
+            }
+
+            const qDisplay = questionText ? `<div class="text-xs text-amber-200/90 bg-slate-950/60 px-3 py-2 rounded-lg mb-3 border border-amber-500/20">問いかけ：<strong>${escapeHtml(questionText)}</strong></div>` : '';
+
+            document.getElementById('combined-advice-content').innerHTML = `
+                ${qDisplay}
+                <p class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                    「<span class="text-amber-300">${p.name}（${p.keyword.split('・')[0]}）</span>のエネルギーが、
+                    <span class="text-purple-300">${s.name}（${s.keyword.split('・')[0]}）</span>のスタイルで、
+                    <span class="text-emerald-300">${h.name}（${h.keyword.split('・')[0]}）</span>の場面に現れています。」
+                </p>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    今のあなたに一番大切なのは、<strong>${h.name}</strong>が示す「${h.keyword}」の領域に意識を向けることです。
+                    そこで${p.name}が持つ「${p.keyword}」の力を発揮する際、<strong>${s.name}</strong>の「${s.keyword}」というエッセンスを意識すると、宇宙の波に自然と乗ることができます。
+                </p>
+                ${detailedCombinationHtml}
+                ${specificPerspective}
+            `;
+        }
+
+        function escapeHtml(str) {
+            return str.replace(/[&<>"']/g, function(m) {
+                return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
+            });
+        }
+
+        // ==========================================
+        // 5. クイズ100問ロジック
+        // ==========================================
+        function initQuizUI() {
+            const select = document.getElementById('quiz-jump-select');
+            select.innerHTML = '';
+            for (let i = 0; i < QUIZ_DATA.length; i++) {
+                const opt = document.createElement('option');
+                opt.value = i;
+                opt.textContent = `第 ${i + 1} 問 (${QUIZ_DATA[i].cat})`;
+                select.appendChild(opt);
+            }
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            const q = QUIZ_DATA[currentQuizIndex];
+            document.getElementById('quiz-num-badge').textContent = `第 ${currentQuizIndex + 1} 問 / ${QUIZ_DATA.length}問`;
+            document.getElementById('quiz-category-badge').textContent = `カテゴリー：${q.cat}`;
+            document.getElementById('quiz-question-text').textContent = q.q;
+            document.getElementById('quiz-jump-select').value = currentQuizIndex;
+
+            const optionsDiv = document.getElementById('quiz-options');
+            optionsDiv.innerHTML = '';
+
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            feedbackDiv.classList.add('hidden');
+
+            q.opts.forEach((optText, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'quiz-opt-btn text-left p-4 rounded-xl bg-slate-900/70 hover:bg-indigo-950/80 border border-indigo-500/30 text-sm font-bold text-slate-100 transition-all flex items-center gap-3';
+                btn.onclick = () => checkQuizAnswer(idx, btn);
+                const labels = ['A', 'B', 'C', 'D'];
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-full bg-indigo-900/80 border border-indigo-400/40 flex items-center justify-center text-xs text-amber-200 shrink-0">${labels[idx]}</span>
+                    <span>${optText}</span>
+                `;
+                optionsDiv.appendChild(btn);
+            });
+
+            document.getElementById('quiz-prev-btn').disabled = (currentQuizIndex === 0);
+            document.getElementById('quiz-next-btn').textContent = (currentQuizIndex === QUIZ_DATA.length - 1) ? '最初の問題へ ↻' : '次の問題へ →';
+        }
+
+        function checkQuizAnswer(selectedIdx, clickedBtn) {
+            const q = QUIZ_DATA[currentQuizIndex];
+            const allBtns = document.querySelectorAll('.quiz-opt-btn');
+            allBtns.forEach(b => b.disabled = true);
+
+            const isCorrect = (selectedIdx === q.ans);
+
+            if (!answeredQuizzes.has(currentQuizIndex)) {
+                answeredQuizzes.add(currentQuizIndex);
+                if (isCorrect) quizScore++;
+                document.getElementById('quiz-score').textContent = quizScore;
+                document.getElementById('quiz-answered').textContent = answeredQuizzes.size;
+            }
+
+            // ボタンの色変更
+            allBtns[q.ans].classList.remove('bg-slate-900/70', 'border-indigo-500/30');
+            allBtns[q.ans].classList.add('bg-emerald-900/70', 'border-emerald-400', 'text-emerald-100');
+
+            if (!isCorrect) {
+                clickedBtn.classList.remove('bg-slate-900/70', 'border-indigo-500/30');
+                clickedBtn.classList.add('bg-rose-900/70', 'border-rose-400', 'text-rose-100');
+            }
+
+            // 解説表示
+            const feedbackDiv = document.getElementById('quiz-feedback');
+            const feedbackTitle = document.getElementById('quiz-feedback-title');
+            const feedbackDesc = document.getElementById('quiz-feedback-desc');
+
+            feedbackDiv.classList.remove('hidden', 'bg-emerald-950/60', 'border-emerald-500/50', 'bg-rose-950/60', 'border-rose-500/50');
+            if (isCorrect) {
+                feedbackDiv.classList.add('bg-emerald-950/60', 'border-emerald-500/50');
+                feedbackTitle.innerHTML = '<span class="text-emerald-300">⭕ 正解です！素晴らしい！</span>';
+            } else {
+                feedbackDiv.classList.add('bg-rose-950/60', 'border-rose-500/50');
+                feedbackTitle.innerHTML = `<span class="text-rose-300">❌ 惜しい！正解は「${q.opts[q.ans]}」です</span>`;
+            }
+            feedbackDesc.textContent = q.exp;
+        }
+
+        function nextQuiz() {
+            if (currentQuizIndex < QUIZ_DATA.length - 1) {
+                currentQuizIndex++;
+            } else {
+                currentQuizIndex = 0;
+            }
+            renderQuizQuestion();
+        }
+
+        function prevQuiz() {
+            if (currentQuizIndex > 0) {
+                currentQuizIndex--;
+                renderQuizQuestion();
+            }
+        }
+
+        function jumpToQuiz(val) {
+            currentQuizIndex = parseInt(val, 10);
+            renderQuizQuestion();
+        }
+
+        function resetQuiz() {
+            currentQuizIndex = 0;
+            quizScore = 0;
+            answeredQuizzes.clear();
+            document.getElementById('quiz-score').textContent = '0';
+            document.getElementById('quiz-answered').textContent = '0';
+            renderQuizQuestion();
+        }
+    </script>
+</body>
+</html>
