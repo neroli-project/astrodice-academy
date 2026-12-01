@@ -320,10 +320,10 @@
                             <button onclick="filterExamples('all')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-purple-600 text-white">すべて</button>
                             <button onclick="filterExamples('spiritual')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">スピリチュアル</button>
                             <button onclick="filterExamples('life')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">ライフ</button>
-                            <button onclick="filterExamples('daily')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">日常</button>
+                            <button onclick="filterExamples('daily')" class="ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300">日常・恋愛</button>
                         </div>
                     </div>
-                    <div id="example-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div id="example-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-72 overflow-y-auto pr-1">
                         <!-- JSで例題リストを生成 -->
                     </div>
                     <div id="selected-example-box" class="bg-indigo-950/80 border border-amber-400/40 rounded-lg p-3.5">
@@ -331,8 +331,8 @@
                             <span id="ex-badge" class="text-[10px] font-bold px-2 py-0.5 rounded bg-purple-600 text-white">スピリチュアル</span>
                             <span class="text-xs text-amber-200 font-bold">選択中の例題：</span>
                         </div>
-                        <p id="ex-question-text" class="text-sm font-bold text-white">「私の魂が今世で一番体験したいテーマは何ですか？」</p>
-                        <p id="ex-hint-text" class="text-xs text-indigo-200 mt-1">💡 読み解きの視点：天体を「魂の衝動」、星座を「表現方法」、ハウスを「魂が輝くステージ」として読んでみましょう。</p>
+                        <p id="ex-question-text" class="text-sm font-bold text-white">「今の私に一番必要な、宇宙からの応援メッセージは？」</p>
+                        <p id="ex-hint-text" class="text-xs text-indigo-200 mt-1">💡 読み解きの視点：天体を「宇宙が贈るエネルギー」、星座を「受け取り方の姿勢」、ハウスを「応援が届く領域」として読み解きましょう。</p>
                     </div>
                 </div>
 
@@ -520,7 +520,7 @@
             { id: 'uranus', symbol: '♅', name: '天王星', keyword: '改革・自由・ひらめき・独立・変化', desc: 'これまでの常識や枠を打ち破り、新しい風を吹き込む星です。予想外のハプニングや突然のひらめきが、あなたを自由へと導きます。', spiritual: '目覚め（覚醒）の電撃。古いカルマや思い込みからの解放と高次のインスピレーション。', life: '人生の方向転換、独立・フリーランス、自分だけのオリジナリティの確立。', daily: '予定変更、デジタルや最新技術の活用、いつもと違う選択をしてみること。' },
             { id: 'neptune', symbol: '♆', name: '海王星', keyword: '直感・夢・癒やし・スピリチュアル・境界の溶解', desc: '目に見えない世界、インスピレーション、芸術、無条件の癒やしを表します。理屈を手放し、直感や夢を信じて流れに委ねる時です。', spiritual: 'ワンネス（すべてとつながる感覚）、夢や瞑想からの啓示、深い魂の浄化。', life: 'アートや癒やしの仕事、理想のビジョンを描くこと、奉仕と愛の精神。', daily: '直感を信じる、音楽や映画に浸る、睡眠をたっぷり取る、曖昧さを楽しむ。' },
             { id: 'pluto', symbol: '♇', name: '冥王星', keyword: '変容・再生・徹底・底力・手放し', desc: '一度ゼロにして、まったく新しい自分に生まれ変わる「破壊と再生」の星です。表面的なごまかしが効かない、究極の本質を突きつけます。', spiritual: '魂の深い変容（メタモルフォーゼ）。古い自分を脱ぎ捨て、真の力を取り戻すプロセス。', life: '人生の劇的な転換点、徹底的に一つのことを極める覚悟、深い絆。', daily: '断捨離、徹底的な集中、隠れていた本音に気づくこと、根本からのリセット。' },
-            { id: 'northnode', symbol: '☊', name: 'ドラゴンヘッド', keyword: '今世の課題・ご縁・未来への扉・成長', desc: '太陽と月の軌道が交わるポイントで、「今世で魂が向かうべき新しい方向」や「不思議なご縁」を表します。少し不慣れでも挑戦する価値がある領域です。', spiritual: '魂の羅針盤が指し示す未来の使命。ソウルメイトとの出会いや導かれるご縁。', life: 'これから開拓していく新しいテーマ、人とのご縁によって引き上げられるチャンス。', daily: '新しいコミュニティへの参加、初めての体験、人からの紹介やご縁に乗ること。' },
+            { id: 'northnode', symbol: '☊', name: 'ドラゴンヘッド', keyword: '今世の課題・ご縁・未来への扉・成長', desc: '太陽と月の軌道が交わるポイントで、「今世で魂が向かうべき新しい方向」や「不思議なご縁」を表します。少し不慣れでも挑戦する価値がある領域です。', spiritual: '魂の羅針盤が指ししめす未来の使命。ソウルメイトとの出会いや導かれるご縁。', life: 'これから開拓していく新しいテーマ、人とのご縁によって引き上げられるチャンス。', daily: '新しいコミュニティへの参加、初めての体験、人からの紹介やご縁に乗ること。' },
             { id: 'southnode', symbol: '☋', name: 'ドラゴンテイル', keyword: '過去生・慣れ親しんだ才能・手放し・無意識の癖', desc: 'すでに身につけている得意なことや、過去からのパターンを表します。自然にできてしまうことですが、そこに留まりすぎず次に進むヒントも秘めています。', spiritual: '過去生から持ち越した魂の記憶とギフト。もう卒業すべき古いパターンの手放し。', life: '生まれ持った才能の活用と、過去の執着を解き放って軽やかになること。', daily: '昔からの習慣、得意分野で人を助けること、過去のやり方に固執しないこと。' }
         ];
 
@@ -552,6 +552,45 @@
             { id: 'h10', num: '10', symbol: '10H', name: '第10ハウス', keyword: '天職・社会的役割・目標達成', desc: 'キャリア、ライフワーク、社会的な評価や肩書き、目指すゴールを表す部屋。公の場で責任を持って成果を出す舞台です。' },
             { id: 'h11', num: '11', symbol: '11H', name: '第11ハウス', keyword: '仲間・コミュニティ・未来の希望', desc: '同じ志を持つ友人、サークルやコミュニティ、未来のビジョンを表す部屋。肩書きを外した対等な仲間と夢を語り合う場です。' },
             { id: 'h12', num: '12', symbol: '12H', name: '第12ハウス', keyword: '潜在意識・癒やし・手放し・見えない世界', desc: '一人の静かな時間、潜在意識、スピリチュアルな領域、過去の手放しを表す部屋。表舞台から少し離れて心を浄化する神聖な場です。' }
+        ];
+
+        // 例題データ（スピリチュアル10問・ライフ10問・日常・恋愛10問）
+        const EXAMPLES = [
+            // スピリチュアル（10問）
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「今の私に一番必要な、宇宙からの応援メッセージは？」', hint: '天体を「宇宙が贈るエネルギー」、星座を「受け取り方の姿勢」、ハウスを「応援が届く領域」として読み解きましょう。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「私の直感力を高めて、サインを受け取りやすくするコツは？」', hint: 'ハウスの場面や空間で、星座らしい感覚を大切にしながら、天体のアクションを取り入れてみてください。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「今、手放すべき古い思い込みや執着は何ですか？」', hint: 'ハウスの領域で無意識に繰り返している「星座の過剰な癖」や「天体の重荷」に気づくことで心が軽くなります。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「私の魂が本来持っている、一番の強みやギフトは？」', hint: '天体が「魂の武器」、星座が「その輝き方」、ハウスが「ギフトが最も活かされる場所」を表しています。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「最近よく目にする数字や出来事に込められた意味は？」', hint: '宇宙からのシンクロニシティの翻訳です。天体が「伝えたい核心」、星座とハウスが「具体的なテーマ」を示します。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「心がモヤモヤするとき、魂のバランスを整える方法は？」', hint: 'ハウスの居場所で、星座の心地よいムードを取り入れながら、天体のエネルギーを優しく満たしてあげましょう。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「今世で私をサポートしてくれている守護の存在からの助言は？」', hint: '見守る存在からの愛あるメッセージです。今あなたが安心して踏み出すべき方向が3つのシンボルに表れています。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「次のステージへ進むために、今意識すべきテーマは？」', hint: '天体が「扉を開く鍵」、星座が「進むときのスタンス」、ハウスが「新しく広がるステージ」を示しています。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「夢やシンクロニシティを通じて、今私に伝えられていることは？」', hint: '潜在意識からのサインです。理屈で分析するよりも、3つの言葉から浮かぶイメージや感覚を大切にしてみましょう。' },
+            { category: 'spiritual', badge: 'スピリチュアル', q: '「自分自身をもっと深く愛し、受け入れるためのヒントは？」', hint: '天体が「愛すべきあなたの本質」、星座が「自分を労わる方法」、ハウスが「自己肯定感が育つ場面」です。' },
+
+            // ライフ（10問）
+            { category: 'life', badge: 'ライフ', q: '「私の才能や強みを一番活かせる働き方はどんなスタイル？」', hint: '天体が「発揮する才能」、星座が「得意な働き方・雰囲気」、ハウスが「活躍しやすい環境や役割」を表します。' },
+            { category: 'life', badge: 'ライフ', q: '「これからの人間関係で、私が大切にすべき境界線は？」', hint: 'ハウスの関係性において、星座のバランス感覚を保ちながら、天体が示す自分軸を守ることが鍵になります。' },
+            { category: 'life', badge: 'ライフ', q: '「理想の未来を引き寄せるために、今日から始められる習慣は？」', hint: 'ハウスの日常シーンで、星座の気分を意識しながら、天体の小さな行動をコツコツ積み重ねてみましょう。' },
+            { category: 'life', badge: 'ライフ', q: '「今の仕事や活動で、もう一歩ステップアップするための鍵は？」', hint: '天体が「突破口となるアクション」、星座が「周囲への見せ方」、ハウスが「力を注ぐべきポイント」です。' },
+            { category: 'life', badge: 'ライフ', q: '「お金や豊かさとの付き合い方で、今見直すべきポイントは？」', hint: '天体が「豊かさの流れを作る意識」、星座が「お金や価値の使い方」、ハウスが「見直すと良い生活領域」を示します。' },
+            { category: 'life', badge: 'ライフ', q: '「自分の本当の気持ちに気づくために、今向き合うべきことは？」', hint: 'ハウスのテーマについて、星座のフィルターを外して、天体が示す本音にそっと耳を傾けてみましょう。' },
+            { category: 'life', badge: 'ライフ', q: '「半年後の私が笑顔でいるために、今選択すべき道は？」', hint: '未来の自分からの逆算メッセージです。天体のエネルギーを信じ、星座のスタイルでハウスの領域を育てましょう。' },
+            { category: 'life', badge: 'ライフ', q: '「私にとって心から安心できる『居場所』を作るヒントは？」', hint: 'ハウスの空間やコミュニティの中で、星座らしい心地よさを整え、天体が示す安心感を育ててみてください。' },
+            { category: 'life', badge: 'ライフ', q: '「新しいことに挑戦するとき、私が意識するとうまくいくことは？」', hint: '天体が「成功のエンジン」、星座が「スタートの切り方」、ハウスが「追い風が吹くフィールド」を表しています。' },
+            { category: 'life', badge: 'ライフ', q: '「これまでの経験をこれからの人生にどう活かしていけばいい？」', hint: '過去から受け取ったギフトを、天体の力で変換し、星座の表現方法でハウスの舞台に活かしていくヒントです。' },
+
+            // 日常・恋愛（10問）
+            { category: 'daily', badge: '日常・恋愛', q: '「気になるあの人は、今私のことをどう思っている？」', hint: '天体が「相手の心にある感情」、星座が「あなたへの印象や態度」、ハウスが「二人の関係性の現在地」を表します。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「片思いの彼（彼女）との距離を自然に縮めるアプローチは？」', hint: 'ハウスのシチュエーションで、星座の雰囲気をまといながら、天体が示すアクションを軽やかに試してみましょう。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「パートナーとより深い信頼関係を築くために心がけることは？」', hint: '二人の間で「ハウスのテーマ」を共有し、星座の優しさや調和を意識して天体の想いを伝え合うと絆が深まります。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「新しい出会いを引き寄せるために、今意識したい行動は？」', hint: 'ハウスの場所や場面に足を運び、星座らしい魅力をオープンにして、天体のエネルギーで動いてみましょう。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「連絡が来なくて不安なとき、私の心を落ち着かせるヒントは？」', hint: 'スマホから少し離れて、ハウスの領域で星座の気分転換を楽しみながら、天体が示す自分時間を取り戻しましょう。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「今週末を楽しく充実させるための、おすすめな過ごし方は？」', hint: 'ハウスの場所へ出かけたり、星座っぽいテーマを取り入れて、天体のワクワクする行動を楽しむのがおすすめです！' },
+            { category: 'daily', badge: '日常・恋愛', q: '「職場の人間関係で気まずさを感じたとき、うまく乗り切るコツは？」', hint: 'ハウスの場面では深追いせず、星座のスマートな距離感を保ちながら、天体の建設的な対応を心がけてみましょう。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「つい後回しにしているタスクを、スムーズに片付ける方法は？」', hint: 'ハウスの環境を整え、星座のペース配分を取り入れながら、天体の集中スイッチを入れて一気に進めてみましょう。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「最近ちょっと疲れ気味な私を癒やす、ぴったりのセルフケアは？」', hint: 'ハウスの空間で、星座が好む五感の心地よさを味わいながら、天体のエネルギーを優しくチャージしてください。' },
+            { category: 'daily', badge: '日常・恋愛', q: '「迷っている二つの選択肢のうち、今の私に合う方を選ぶヒントは？」', hint: '天体のテーマにワクワクする方、星座の自分らしさが自然に発揮できる方、ハウスの領域が広がる方を選んでみましょう。' }
         ];
 
         // ==========================================
@@ -646,23 +685,13 @@
             }
         }
 
-        // 例題データ（スピリチュアル・ライフ・日常）
-        const EXAMPLES = [
-            { category: 'spiritual', badge: 'スピリチュアル', q: '「私の魂が今世で一番体験したいテーマは何ですか？」', hint: '天体を「魂の本質」、星座を「体験の味わい方」、ハウスを「魂が輝く舞台」として読み解きます。' },
-            { category: 'spiritual', badge: 'スピリチュアル', q: '「ハイヤーセルフ（高次の自分）から今の私へのメッセージは？」', hint: '今のあなたに一番必要な気づきや、手放すべき思い込みが3つのシンボルに表れています。' },
-            { category: 'spiritual', badge: 'スピリチュアル', q: '「今、私の波動を高めて魂を輝かせるためにできることは？」', hint: 'ハウスの場所で、星座のスタイルを取り入れながら、天体のエネルギーを使ってみましょう。' },
-            { category: 'life', badge: 'ライフ', q: '「これからの人生で、私が大切にしていくべきライフワークは？」', hint: '天体が「武器・才能」、星座が「働き方のスタイル」、ハウスが「活躍する分野」を示します。' },
-            { category: 'life', badge: 'ライフ', q: '「今抱えている迷いや壁を乗り越えるための人生のヒントは？」', hint: '天体が「突破口となる鍵」、星座が「心の持ち方」、ハウスが「見直すべき領域」を教えてくれます。' },
-            { category: 'daily', badge: '日常', q: '「今日一日を心地よく過ごすためのラッキーアクションは？」', hint: '難しく考えず、ハウスの場所で、星座っぽい気分で、天体の行動を軽く取り入れてみましょう！' },
-            { category: 'daily', badge: '日常', q: '「気になるあの人（職場・友人・恋人）との関係を良くするコツは？」', hint: '天体が「関係性の鍵」、星座が「接し方の雰囲気」、ハウスが「距離を縮めるシチュエーション」です。' }
-        ];
-
         // ==========================================
         // クイズ100問の自動＆精選生成ロジック
         // ==========================================
         const QUIZ_DATA = [];
 
         function generate100Quizzes() {
+            QUIZ_DATA.length = 0;
             // 1. 基本構造問題 (5問)
             QUIZ_DATA.push(
                 { cat: '基礎知識', q: 'アストロダイスは、何面体のサイコロをいくつ使って占いますか？', opts: ['12面体を3つ', '6面体を3つ', '12面体を2つ', '20面体を3つ'], ans: 0, exp: 'アストロダイスは「天体・星座・ハウス」それぞれの12面体サイコロを3つ同時に振って占います。' },
@@ -793,6 +822,7 @@
             loadSavedReadingNote();
             renderDict('planets');
             renderExamples('all');
+            selectExample(0);
             generate100Quizzes();
             initQuizUI();
         };
@@ -801,15 +831,18 @@
         function switchTab(tabId) {
             currentTab = tabId;
             document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
-            document.getElementById('sec-' + tabId).classList.remove('hidden');
+            const targetSec = document.getElementById('sec-' + tabId);
+            if (targetSec) targetSec.classList.remove('hidden');
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
                 btn.classList.remove('tab-active');
                 btn.classList.add('bg-slate-900/60');
             });
             const activeBtn = document.getElementById('tab-' + tabId);
-            activeBtn.classList.add('tab-active');
-            activeBtn.classList.remove('bg-slate-900/60');
+            if (activeBtn) {
+                activeBtn.classList.add('tab-active');
+                activeBtn.classList.remove('bg-slate-900/60');
+            }
         }
 
         // ==========================================
@@ -821,15 +854,18 @@
                 btn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-slate-800/60 text-slate-300 border border-slate-600/50 transition-all';
             });
             const activeBtn = document.getElementById('dict-btn-' + type);
-            if (type === 'planets') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50';
-            if (type === 'signs') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-purple-500/20 text-purple-200 border border-purple-400/50';
-            if (type === 'houses') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50';
+            if (activeBtn) {
+                if (type === 'planets') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-amber-500/20 text-amber-200 border border-amber-400/50';
+                if (type === 'signs') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-purple-500/20 text-purple-200 border border-purple-400/50';
+                if (type === 'houses') activeBtn.className = 'dict-sub-btn px-4 py-2 rounded-lg text-sm font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/50';
+            }
 
             renderDict(type);
         }
 
         function renderDict(type) {
             const grid = document.getElementById('dict-grid');
+            if (!grid) return;
             grid.innerHTML = '';
 
             let list = [];
@@ -889,11 +925,15 @@
             document.querySelectorAll('.genre-btn').forEach(btn => {
                 btn.className = 'genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-600';
             });
-            document.getElementById('genre-' + genre).className = 'genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white border border-purple-400';
+            const activeGenre = document.getElementById('genre-' + genre);
+            if (activeGenre) {
+                activeGenre.className = 'genre-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-purple-600 text-white border border-purple-400';
+            }
         }
 
         function renderExamples(filter) {
             const listEl = document.getElementById('example-list');
+            if (!listEl) return;
             listEl.innerHTML = '';
             EXAMPLES.forEach((ex, idx) => {
                 if (filter !== 'all' && ex.category !== filter) return;
@@ -909,12 +949,20 @@
         }
 
         function filterExamples(cat) {
+            document.querySelectorAll('.ex-filter-btn').forEach(btn => {
+                btn.className = 'ex-filter-btn text-xs px-2.5 py-1 rounded bg-slate-800 text-slate-300';
+            });
+            const activeBtn = document.querySelector(`.ex-filter-btn[onclick="filterExamples('${cat}')"]`);
+            if (activeBtn) {
+                activeBtn.className = 'ex-filter-btn text-xs px-2.5 py-1 rounded bg-purple-600 text-white';
+            }
             renderExamples(cat);
         }
 
         function selectExample(idx) {
             selectedExampleIndex = idx;
             const ex = EXAMPLES[idx];
+            if (!ex) return;
             document.getElementById('ex-badge').textContent = ex.badge;
             document.getElementById('ex-question-text').textContent = ex.q;
             document.getElementById('ex-hint-text').textContent = '💡 読み解きの視点：' + ex.hint;
@@ -991,7 +1039,6 @@
         // ==========================================
         function formatDetailedMessage(rawHtml) {
             if (!rawHtml) return '';
-            // <br>で分割して、最初のメイン文章と各項目（性格・恋愛など）を綺麗に表示
             const parts = rawHtml.split('<br>').map(part => part.trim()).filter(part => part !== '');
             if (parts.length === 0) return '';
 
@@ -1002,7 +1049,6 @@
             if (items.length > 0) {
                 itemsHtml = `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3 pt-3 border-t border-amber-400/20">`;
                 items.forEach(item => {
-                    // 「(性格)：...」や「（恋愛）：...」などをバッジ風に整形
                     const match = item.match(/^[（\(]([^）\)]+)[）\)][：:]\s*(.*)$/);
                     if (match) {
                         itemsHtml += `
@@ -1063,7 +1109,7 @@
             }
 
             const genreLabels = {
-                daily: '☕ 日常リーディング',
+                daily: '☕ 日常・恋愛リーディング',
                 life: '🌱 ライフリーディング',
                 spiritual: '🕊️ スピリチュアルリーディング'
             };
@@ -1103,10 +1149,10 @@
             } else {
                 specificPerspective = `
                     <div class="bg-amber-950/40 border border-amber-400/30 rounded-xl p-3.5 mt-3">
-                        <div class="text-xs font-bold text-amber-200 mb-1">☕ 今日のアクション・日常リーディングのヒント</div>
+                        <div class="text-xs font-bold text-amber-200 mb-1">☕ 今日のアクション・日常＆恋愛リーディングのヒント</div>
                         <p class="text-xs sm:text-sm text-slate-200">
-                            今日意識すると良い場所は<strong>「${h.name}（${h.keyword.split('・')[0]}や${h.keyword.split('・')[1]}の場面）」</strong>です！
-                            そこでは<strong>${s.name}</strong>のように「${s.keyword.split('・')[0]}」を心がけながら、<strong>${p.daily}</strong>を取り入れてみると、物事が心地よく動き出します。
+                            今日意識すると良い場面は<strong>「${h.name}（${h.keyword.split('・')[0]}や${h.keyword.split('・')[1]}のシチュエーション）」</strong>です！
+                            そこでは<strong>${s.name}</strong>のように「${s.keyword.split('・')[0]}」を心がけながら、<strong>${p.daily}</strong>を取り入れてみると、物事や恋の流れが心地よく動き出します。
                         </p>
                     </div>
                 `;
@@ -1141,6 +1187,7 @@
         // ==========================================
         function initQuizUI() {
             const select = document.getElementById('quiz-jump-select');
+            if (!select) return;
             select.innerHTML = '';
             for (let i = 0; i < QUIZ_DATA.length; i++) {
                 const opt = document.createElement('option');
@@ -1153,6 +1200,8 @@
 
         function renderQuizQuestion() {
             const q = QUIZ_DATA[currentQuizIndex];
+            if (!q) return;
+
             document.getElementById('quiz-num-badge').textContent = `第 ${currentQuizIndex + 1} 問 / ${QUIZ_DATA.length}問`;
             document.getElementById('quiz-category-badge').textContent = `カテゴリー：${q.cat}`;
             document.getElementById('quiz-question-text').textContent = q.q;
@@ -1182,6 +1231,8 @@
 
         function checkQuizAnswer(selectedIdx, clickedBtn) {
             const q = QUIZ_DATA[currentQuizIndex];
+            if (!q) return;
+
             const allBtns = document.querySelectorAll('.quiz-opt-btn');
             allBtns.forEach(b => b.disabled = true);
 
@@ -1195,10 +1246,12 @@
             }
 
             // ボタンの色変更
-            allBtns[q.ans].classList.remove('bg-slate-900/70', 'border-indigo-500/30');
-            allBtns[q.ans].classList.add('bg-emerald-900/70', 'border-emerald-400', 'text-emerald-100');
+            if (allBtns[q.ans]) {
+                allBtns[q.ans].classList.remove('bg-slate-900/70', 'border-indigo-500/30');
+                allBtns[q.ans].classList.add('bg-emerald-900/70', 'border-emerald-400', 'text-emerald-100');
+            }
 
-            if (!isCorrect) {
+            if (!isCorrect && clickedBtn) {
                 clickedBtn.classList.remove('bg-slate-900/70', 'border-indigo-500/30');
                 clickedBtn.classList.add('bg-rose-900/70', 'border-rose-400', 'text-rose-100');
             }
